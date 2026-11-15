@@ -1,3 +1,4 @@
+
 export default function Resume() {
   const styles = {
     page: {
@@ -6,15 +7,20 @@ export default function Resume() {
       color: "#eaeaea",
       background: "radial-gradient(circle at top, #0f2027, #000)",
       fontFamily: "Inter, sans-serif",
+      minHeight: "100vh",
     },
 
     header: { marginBottom: "2rem" },
-    title: { color: "#00d4ff", fontSize: "2.2rem", marginBottom: "0.3rem" },
+    title: {
+      color: "#00d4ff",
+      fontSize: "2.2rem",
+      marginBottom: "0.3rem",
+    },
     subtitle: { opacity: 0.7 },
 
     topGrid: {
       display: "grid",
-      gridTemplateColumns: "1fr 1fr",
+      gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
       gap: "2rem",
       marginTop: "2rem",
     },
@@ -27,14 +33,29 @@ export default function Resume() {
       boxShadow: "0 0 30px rgba(0,0,0,0.6)",
     },
 
-    sectionTitle: { color: "#00d4ff", marginBottom: "0.8rem" },
-    name: { fontSize: "1.5rem", fontWeight: "600", marginBottom: "0.3rem" },
+    sectionTitle: {
+      color: "#00d4ff",
+      marginBottom: "0.8rem",
+    },
+    name: {
+      fontSize: "1.5rem",
+      fontWeight: "600",
+      marginBottom: "0.3rem",
+    },
     role: { opacity: 0.8, marginBottom: "0.8rem" },
-    info: { fontSize: "0.9rem", opacity: 0.85, marginBottom: "0.4rem" },
+    info: {
+      fontSize: "0.9rem",
+      opacity: 0.85,
+      marginBottom: "0.4rem",
+    },
 
     list: { paddingLeft: "1.2rem", lineHeight: 1.8 },
 
-    skillsWrap: { display: "flex", flexWrap: "wrap", gap: "10px" },
+    skillsWrap: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "10px",
+    },
     skill: {
       padding: "6px 14px",
       background: "#111",
@@ -45,9 +66,22 @@ export default function Resume() {
 
     divider: { marginTop: "2rem" },
 
-    pdfWrapper: {
-      marginTop: "2rem",
+    educationItem: {
+      marginBottom: "1.5rem",
+      lineHeight: 1.7,
     },
+
+    status: {
+      display: "inline-block",
+      color: "#00d4ff",
+      fontSize: "0.8rem",
+      border: "1px solid rgba(0,212,255,0.3)",
+      padding: "4px 12px",
+      borderRadius: "20px",
+      marginTop: "8px",
+    },
+
+    pdfWrapper: { marginTop: "2rem" },
 
     pdf: {
       width: "100%",
@@ -70,23 +104,30 @@ export default function Resume() {
     },
   };
 
-  // ✅ Robust base path handling
-  const base = import.meta.env.BASE_URL || "/";
-  const resumePath = `${import.meta.env.BASE_URL}Prabhav_Deshpande_Resume_Final.pdf?v=5`;
+  const resumePath =
+    `${import.meta.env.BASE_URL}Prabhav_Deshpande_Resume_Final.pdf?v=6`;
 
   return (
     <section style={styles.page}>
-      {/* Header */}
+
+      {/* HEADER */}
       <div style={styles.header}>
         <h1 style={styles.title}>📄 Resume</h1>
-        <p style={styles.subtitle}>A quick glance at my journey.</p>
+        <p style={styles.subtitle}>
+          A quick glance at my academic journey, technical expertise and projects.
+        </p>
       </div>
 
-      {/* Profile + Summary */}
+      {/* PROFILE + PROFESSIONAL SUMMARY */}
       <div style={styles.topGrid}>
+
         <div style={styles.card}>
           <h2 style={styles.name}>Prabhav Deshpande</h2>
-          <p style={styles.role}>Data Analyst | Python | SQL | Power BI</p>
+
+          <p style={styles.role}>
+            MCA Student | AI & ML | Full-Stack Developer | Data Analytics
+          </p>
+
           <p style={styles.info}>📍 Hosapete, Karnataka</p>
           <p style={styles.info}>📧 prabhavd2004@gmail.com</p>
           <p style={styles.info}>📞 +91 9481265714</p>
@@ -94,65 +135,155 @@ export default function Resume() {
 
         <div style={styles.card}>
           <h3 style={styles.sectionTitle}>Professional Summary</h3>
-          <p>
-            BCA undergraduate with strong foundation in data analysis, SQL, and Python.
-            Experienced in analyzing datasets, building dashboards using Power BI, and
-            deriving actionable insights for data-driven decision-making.
+
+          <p style={{ lineHeight: 1.7 }}>
+            Computer Applications graduate with a BCA Honours degree
+            and CGPA of 8.14, currently pursuing MCA at Chanakya
+            University. Interested in Artificial Intelligence,
+            Machine Learning, Data Analytics and Full-Stack Development.
+            Experienced in building AI-powered applications, REST APIs,
+            data-driven solutions and cloud-based systems using modern
+            technologies. Passionate about developing scalable,
+            practical solutions and continuously exploring emerging
+            technologies.
           </p>
+        </div>
+
+      </div>
+
+      {/* EDUCATION */}
+      <div style={{ ...styles.card, ...styles.divider }}>
+        <h3 style={styles.sectionTitle}>🎓 Education</h3>
+
+        <div style={styles.educationItem}>
+          <h3>Master of Computer Applications (MCA)</h3>
+          <p>Chanakya University, Bengaluru</p>
+          <span style={styles.status}>Currently Pursuing</span>
+        </div>
+
+        <div style={styles.educationItem}>
+          <h3>
+            Bachelor of Computer Applications (Honours)
+          </h3>
+          <p>Chanakya University, Bengaluru</p>
+          <p>CGPA: <strong>8.14 / 10</strong></p>
+          <span style={styles.status}>
+            Successfully Completed | 2026
+          </span>
         </div>
       </div>
 
-      {/* Education */}
+      {/* PROJECTS */}
       <div style={{ ...styles.card, ...styles.divider }}>
-        <h3 style={styles.sectionTitle}>🎓 Education</h3>
-        <p><b>Bachelor of Computer Applications (BCA)</b></p>
-        <p>Chanakya University, Bangalore</p>
-        <p>CGPA: 8.0</p>
-      </div>
+        <h3 style={styles.sectionTitle}>💼 Key Projects</h3>
 
-      {/* Projects */}
-      <div style={{ ...styles.card, ...styles.divider }}>
-        <h3 style={styles.sectionTitle}>💼 Projects</h3>
         <ul style={styles.list}>
-          <li>Airline Data Analysis Dashboard (Power BI)</li>
-          <li>Land Surface Temperature Analysis (GIS + Python)</li>
-          <li>Telecom Churn Analysis</li>
-          <li>Cloud-Based RBAC System</li>
+          <li>
+            <strong>VideoNote AI</strong> – AI-powered YouTube
+            transcription and structured note generation platform.
+          </li>
+
+          <li>
+            <strong>Skillora – AI Learning Marketplace</strong> –
+            AI-powered educational resource discovery and learning
+            assistance platform with PayPal integration.
+          </li>
+
+          <li>
+            <strong>Universal File to PDF Converter</strong> –
+            Full-stack document conversion application.
+          </li>
+
+          <li>
+            <strong>Cloud-Based RBAC System</strong> –
+            Role-based access control application using cloud
+            technologies.
+          </li>
+
+          <li>
+            <strong>Telecom Churn Analysis</strong> –
+            Customer churn analysis using data analytics and
+            machine learning.
+          </li>
+
+          <li>
+            <strong>Real-Time Weather Analytics</strong> –
+            Weather data processing and visualization project.
+          </li>
         </ul>
       </div>
 
-      {/* Skills */}
+      {/* SKILLS */}
       <div style={{ ...styles.card, ...styles.divider }}>
-        <h3 style={styles.sectionTitle}>🛠 Skills</h3>
+        <h3 style={styles.sectionTitle}>🛠 Technical Skills</h3>
+
         <div style={styles.skillsWrap}>
           {[
-            "Python (Pandas, NumPy)",
-            "SQL",
-            "Power BI",
-            "Excel",
+            "Python",
+            "Java",
+            "C/C++",
             "JavaScript",
+            "TypeScript",
+            "React.js",
+            "FastAPI",
             "Node.js",
-            "Git",
+            "SQL",
+            "MongoDB",
+            "Power BI",
+            "Pandas",
+            "NumPy",
+            "Machine Learning",
+            "Generative AI",
+            "Git & GitHub",
+            "AWS",
             "Linux",
-          ].map(skill => (
-            <span key={skill} style={styles.skill}>{skill}</span>
+            "Tailwind CSS",
+          ].map((skill) => (
+            <span key={skill} style={styles.skill}>
+              {skill}
+            </span>
           ))}
         </div>
       </div>
 
-      {/* Resume PDF + Download */}
+      {/* EXPERIENCE */}
+      <div style={{ ...styles.card, ...styles.divider }}>
+        <h3 style={styles.sectionTitle}>💼 Experience</h3>
+
+        <h3>App Admin Intern</h3>
+        <p>Daivbharathi | Dec 2025 – Present</p>
+
+        <p style={{ lineHeight: 1.7, marginTop: "10px" }}>
+          Managing application content, backend configurations,
+          and coordinating with the development team to support
+          smooth platform operations.
+        </p>
+      </div>
+
+      {/* RESUME PDF */}
       <div style={styles.pdfWrapper}>
+        <h3 style={styles.sectionTitle}>📄 Download My Resume</h3>
+
         <iframe
           src={resumePath}
-          title="Resume PDF"
+          title="Prabhav Deshpande Resume"
           style={styles.pdf}
         />
 
-        <a href={resumePath} target="_blank" style={styles.download}>
+        <a
+          href={resumePath}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={styles.download}
+        >
           📄 View Resume
         </a>
 
-        <a href={resumePath} download style={styles.download}>
+        <a
+          href={resumePath}
+          download
+          style={styles.download}
+        >
           ⬇ Download Resume
         </a>
       </div>

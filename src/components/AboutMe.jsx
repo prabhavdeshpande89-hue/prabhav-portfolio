@@ -1,3 +1,4 @@
+
 import React from "react";
 
 function AboutMe() {
@@ -66,6 +67,17 @@ function AboutMe() {
       color: "#ffffff",
       marginBottom: "6px",
     },
+    status: {
+      display: "inline-block",
+      color: "#22d3ee",
+      background: "rgba(34,211,238,0.08)",
+      border: "1px solid rgba(34,211,238,0.25)",
+      padding: "5px 12px",
+      borderRadius: "20px",
+      fontSize: "13px",
+      marginTop: "8px",
+      fontWeight: "600",
+    },
     footer: {
       textAlign: "center",
       marginTop: "80px",
@@ -83,10 +95,12 @@ function AboutMe() {
 
         <div style={styles.card}>
           <p style={styles.text}>
-            Hi, I’m <span style={styles.highlight}>Prabhav Deshpande</span>, a
-            passionate Computer Applications student currently pursuing{" "}
+            Hi, I'm{" "}
+            <span style={styles.highlight}>Prabhav Deshpande</span>,
+            a passionate technology enthusiast and Computer Applications
+            graduate currently pursuing{" "}
             <span style={styles.highlight}>
-              Bachelor of Computer Applications (BCA)
+              Master of Computer Applications (MCA)
             </span>{" "}
             at{" "}
             <span style={styles.highlight}>
@@ -96,29 +110,37 @@ function AboutMe() {
 
           <p style={styles.text}>
             I have a strong interest in{" "}
-            <span style={styles.highlight}>Data Analysis</span>,{" "}
-            <span style={styles.highlight}>Machine Learning</span>, and{" "}
-            <span style={styles.highlight}>Cloud Computing</span>. I enjoy
-            transforming raw data into meaningful insights and building scalable,
-            practical solutions.
+            <span style={styles.highlight}>Artificial Intelligence</span>,{" "}
+            <span style={styles.highlight}>Machine Learning</span>,{" "}
+            <span style={styles.highlight}>Data Analytics</span>, and{" "}
+            <span style={styles.highlight}>Cloud Computing</span>.
+            I enjoy transforming ideas into practical solutions,
+            building intelligent applications, and exploring emerging
+            technologies.
           </p>
 
           <p style={styles.text}>
             Skilled in
             <span style={styles.accent}>
-              {" "}C/C++, Python, Java, JavaScript, HTML/CSS
+              {" "}Python, Java, C/C++, JavaScript, React, HTML/CSS
             </span>
-            , along with tools like
+            , along with technologies and tools like
             <span style={styles.accent}>
-              {" "}Git/GitHub, SQL, AWS, Power BI, Tableau, Linux
+              {" "}FastAPI, SQL, MongoDB, Git/GitHub, AWS, Power BI,
+              Tableau, and Linux
             </span>.
           </p>
 
           <p style={styles.text}>
-            Currently maintaining a CGPA of{" "}
-            <span style={styles.highlight}>7.9</span>, I am actively seeking
-            opportunities to apply my technical knowledge and contribute to
-            impactful projects.
+            I successfully completed my{" "}
+            <span style={styles.highlight}>
+              Bachelor of Computer Applications (Honours)
+            </span>{" "}
+            with a CGPA of{" "}
+            <span style={styles.accent}>8.14 / 10</span>.
+            Currently pursuing my MCA, I am focused on strengthening
+            my technical expertise, developing industry-oriented
+            projects, and contributing to real-world technology solutions.
           </p>
         </div>
 
@@ -126,10 +148,27 @@ function AboutMe() {
         <div style={styles.sectionSpacing}>
           <h2 style={styles.title}>Education</h2>
 
+          {/* MCA */}
           <div style={styles.eduCard}>
             <h3 style={styles.eduTitle}>
-              <span>🏛️</span>
-              Bachelor of Computer Applications (BCA)
+              <span>🎓</span>
+              Master of Computer Applications (MCA)
+            </h3>
+
+            <p style={styles.school}>
+              Chanakya University — Bengaluru
+            </p>
+
+            <span style={styles.status}>
+              Currently Pursuing
+            </span>
+          </div>
+
+          {/* BCA HONOURS */}
+          <div style={styles.eduCard}>
+            <h3 style={styles.eduTitle}>
+              <span>🎓</span>
+              Bachelor of Computer Applications (Honours)
             </h3>
 
             <p style={styles.school}>
@@ -137,12 +176,12 @@ function AboutMe() {
             </p>
 
             <p style={styles.text}>
-              Current CGPA: 7.9
+              CGPA: <strong>8.14 / 10</strong>
             </p>
 
-            <p style={styles.text}>
-              7th Semester Completed | 2026 (Expected Graduation)
-            </p>
+            <span style={styles.status}>
+              Successfully Completed | 2026
+            </span>
           </div>
         </div>
 
@@ -161,8 +200,9 @@ function AboutMe() {
             </p>
 
             <p style={styles.text}>
-              Managing app content, backend configurations, and coordinating
-              with the development team to ensure smooth platform operations.
+              Managing app content, backend configurations, and
+              coordinating with the development team to ensure
+              smooth platform operations.
             </p>
           </div>
         </div>

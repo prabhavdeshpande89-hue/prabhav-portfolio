@@ -177,7 +177,7 @@ function Hero() {
 
             <div style={infoCard}>
               <div style={infoTitle}>📧 Contact</div>
-              <div style={infoText}>prabhavdeshpande89@gmail.com</div>
+              <div style={infoText}>prabhavd2004@gmail.com</div>
             </div>
           </div>
         </motion.div>
