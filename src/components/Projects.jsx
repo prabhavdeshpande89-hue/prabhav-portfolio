@@ -11,6 +11,7 @@ import projectImage7 from "../assets/P_7.png";
 import projectImage8 from "../assets/P_8.png";
 import projectImage9 from "../assets/P_9.png";
 import projectImage10 from "../assets/P_10.png";
+import projectImage11 from "../assets/P_11.png";
 
 function Projects() {
   return (
@@ -352,15 +353,11 @@ function Projects() {
           </p>
 
           <div style={techRow}>
-            <span style={tech}>React</span>
-            <span style={tech}>TypeScript</span>
             <span style={tech}>FastAPI</span>
-            <span style={tech}>MongoDB</span>
             <span style={tech}>OpenAI Whisper</span>
             <span style={tech}>OpenRouter</span>
             <span style={tech}>yt-dlp</span>
             <span style={tech}>FFmpeg</span>
-            <span style={tech}>JWT</span>
           </div>
 
           <div style={btnRow}>
@@ -385,6 +382,64 @@ function Projects() {
             </a>
           </div>
         </motion.div>
+
+
+{/* PROJECT 11 - SKILLORA AI */}
+<motion.div
+  whileHover={{ y: -10, boxShadow: hoverGlow }}
+  style={card}
+>
+  <div style={imageWrapper}>
+    <img
+      src={projectImage11}
+      alt="Skillora AI Learning Marketplace"
+      style={image}
+      loading="lazy"
+    />
+  </div>
+
+  <h3 style={projectTitle}>
+    Skillora – AI Learning Marketplace
+  </h3>
+
+  <p style={desc}>
+    AI-powered learning marketplace that helps users discover
+    educational resources, receive intelligent learning assistance
+    through Google Gemini AI, and purchase learning content seamlessly
+    using PayPal.
+  </p>
+
+  <div style={techRow}>
+    <span style={tech}>FastAPI</span>
+    <span style={tech}>MongoDB Atlas</span>
+    <span style={tech}>Google Gemini AI</span>
+    <span style={tech}>PayPal</span>
+    <span style={tech}>TypeScript</span>
+  </div>
+
+  <div style={btnRow}>
+    <a
+      href="https://github.com/prabhavdeshpande89-hue/skillora-ai-learning-marketplace"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={codeBtn}
+    >
+      <FaGithub size={16} style={{ marginRight: 8 }} />
+      Code
+    </a>
+
+    <a
+      href="https://skillora-ai-ten.vercel.app/"
+      target="_blank"
+      rel="noopener noreferrer"
+      style={liveBtn}
+    >
+      <FiExternalLink size={16} style={{ marginRight: 8 }} />
+      Live
+    </a>
+  </div>
+</motion.div>
+
 
 
       </div>
