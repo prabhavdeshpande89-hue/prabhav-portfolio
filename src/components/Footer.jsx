@@ -1,68 +1,38 @@
-import {
-  FaGithub,
-  FaLinkedinIn,
-  FaEnvelope,
-  FaWhatsapp,
-  FaInstagram,
-} from "react-icons/fa";
+import { SOCIAL_LINKS } from "./home/homeData";
+import "./home/Hero.css";
 
 function Footer() {
   return (
-    <div style={footerWrapper}>
-      <h2 style={footerTitle}>Connect with me</h2>
+    <footer className="home-footer" aria-label="Social links and footer">
+      <div className="home-footer-bar">
+        <span className="home-footer-label">Connect with me</span>
 
-      <div style={iconRow}>
-        <a href="https://github.com/prabhavdeshpande89-hue" style={iconBox}><FaGithub/></a>
-        <a href="https://www.linkedin.com/in/prabhav-deshpande-90b184305/" style={iconBox}><FaLinkedinIn /></a>
-        <a href="mailto:prabhavd2004@gmail.com" style={iconBox}><FaEnvelope/></a>
-        <a href="https://wa.me/9481265714" style={iconBox}><FaWhatsapp /></a>
-        <a href="https://instagram.com/__mr.road.hunter__" style={iconBox}><FaInstagram/></a>
+        <div className="home-footer-icons">
+          {SOCIAL_LINKS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                aria-label={item.label}
+                title={item.label}
+                className="home-footer-icon-btn"
+                {...(item.external
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
+              >
+                <Icon aria-hidden="true" />
+              </a>
+            );
+          })}
+        </div>
 
+        <p className="home-footer-copy">
+          © {new Date().getFullYear()} Prabhav Deshpande
+        </p>
       </div>
-
-      <p style={footerText}>
-        © {new Date().getFullYear()} Prabhav Deshpande — Built with React
-      </p>
-    </div>
+    </footer>
   );
 }
-
-const footerWrapper = {
-  mrginTop: "-30px",
-  paddingBottom: "20px",
-  textAlign: "center",
-  color: "#e5e7eb",
-};
-
-const footerTitle = {
-  fontSize: "24px",
-  fontWeight: 800,
-  marginBottom: "14px",
-};
-
-const iconRow = {
-  display: "flex",
-  justifyContent: "center",
-  gap: "20px",
-  marginBottom: "16px",
-};
-
-const iconBox = {
-  width: "58px",
-  height: "58px",
-  borderRadius: "50%",
-  background: "#020617",
-  color: "#ffffff",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-  fontSize: "26px",
-  textDecoration: "none",
-};
-
-const footerText = {
-  fontSize: "14px",
-  color: "#9ca3af",
-};
 
 export default Footer;

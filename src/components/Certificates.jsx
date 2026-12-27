@@ -1,342 +1,289 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import {
+  FiChevronLeft,
+  FiChevronRight,
+  FiSearch,
+  FiX,
+} from "react-icons/fi";
+import CertificateCard from "./certificates/CertificateCard";
+import CertificateModal from "./certificates/CertificateModal";
+import {
+  CERTIFICATE_CATEGORIES,
+  CERTIFICATES,
+} from "./certificates/certificatesConfig";
+import "./certificates/Certificates.css";
 
-// TECH
-import bigData from "../assets/certificates/tech_infosys_big_data_2025.jpg";
-import powerBIviz from "../assets/certificates/tech_infosys_powerbi_data_visualization_2025.jpg";
-import powerBIfund from "../assets/certificates/tech_infosys_powerbi_fundamentals_2025.jpg";
-import biIntro from "../assets/certificates/tech_infosys_business_intelligence_intro_2025.jpg";
-import cognifyz from "../assets/certificates/tech_cognifyz_web_dev_internship_2025.jpg";
-import hex from "../assets/certificates/tech_hexsoftwares_web_development_internship_2025.jpg";
-import cProg from "../assets/certificates/tech_simplilearn_c_programming_2025.jpg";
-import sql from "../assets/certificates/tech_cuvette_sql_joins_micro_course_2025.jpg";
-
-// OTHERS
-import sebi from "../assets/certificates/other_sebi_investor_certification_2025.jpg";
-import nism from "../assets/certificates/other_nism_financial_literacy_quiz_2025.jpg";
-import cuApp from "../assets/certificates/other_chanakya_university_appreciation.jpg";
-import cuTemple from "../assets/certificates/other_chanakya_university_temples_management_appreciation_2024.jpg";
-import green from "../assets/certificates/other_green_campus_appreciation_2023.jpg";
-
-
+const CERTS_PER_PAGE = 4;
 
 function Certificates() {
-  const [activeTab, setActiveTab] = useState("tech");
-  const [selectedCert, setSelectedCert] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [modalIndex, setModalIndex] = useState(null);
 
-const certificates = [
-  // 🧑‍💻 TECH
-  {
-    id: 1,
-    title: "Web Development Internship",
-    org: "Cognifyz Technologies",
-    year: "2025",
-    image: cognifyz,
-    type: "tech",
-  },
-  {
-    id: 2,
-    title: "Web Development Virtual Internship",
-    org: "Hex Softwares",
-    year: "2025",
-    image: hex,
-    type: "tech",
-  },
-  {
-    id: 3,
-    title: "Big Data Analytics",
-    org: "Infosys Springboard",
-    year: "2025",
-    image: bigData,
-    type: "tech",
-  },
-  {
-    id: 4,
-    title: "Hands-On Data Visualization with Power BI",
-    org: "Infosys Springboard",
-    year: "2025",
-    image: powerBIviz,
-    type: "tech",
-  },
-  {
-    id: 5,
-    title: "Learning Microsoft Power BI",
-    org: "Infosys Springboard",
-    year: "2025",
-    image: powerBIfund,
-    type: "tech",
-  },
-  {
-    id: 6,
-    title: "Introduction to Business Intelligence",
-    org: "Infosys Springboard",
-    year: "2025",
-    image: biIntro,
-    type: "tech",
-  },
-  {
-    id: 7,
-    title: "C Programming Fundamentals",
-    org: "Simplilearn SkillUp",
-    year: "2025",
-    image: cProg,
-    type: "tech",
-  },
-  {
-    id: 8,
-    title: "SQL Joins – Micro Course",
-    org: "Cuvette",
-    year: "2025",
-    image: sql,
-    type: "tech",
-  },
+  const categoryCounts = useMemo(
+    () => ({
+      all: CERTIFICATES.length,
+      tech: CERTIFICATES.filter((c) => c.type === "tech").length,
+      others: CERTIFICATES.filter((c) => c.type === "others").length,
+    }),
+    []
+  );
 
-  // 🏅 OTHERS
-  {
-    id: 9,
-    title: "Investor Certification Examination",
-    org: "SEBI / NISM",
-    year: "2025",
-    image: sebi,
-    type: "others",
-  },
-  {
-    id: 10,
-    title: "National Financial Literacy Quiz",
-    org: "NISM",
-    year: "2025",
-    image: nism,
-    type: "others",
-  },
-  {
-    id: 11,
-    title: "Certificate of Appreciation",
-    org: "Chanakya University",
-    year: "2023",
-    image: cuApp,
-    type: "others",
-  },
-  {
-    id: 12,
-    title: "Student Ambassador – Temples Management Conference",
-    org: "Chanakya University",
-    year: "2024",
-    image: cuTemple,
-    type: "others",
-  },
-  {
-    id: 13,
-    title: "Green Campus Campaign – Appreciation",
-    org: "Green Campus Awards",
-    year: "2023",
-    image: green,
-    type: "others",
-  },
-];
+  const filteredCertificates = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
 
+    return CERTIFICATES.filter((cert) => {
+      const matchesCategory =
+        activeCategory === "all" || cert.type === activeCategory;
+
+      if (!matchesCategory) return false;
+      if (!query) return true;
+
+      const haystack = [
+        cert.title,
+        cert.org,
+        cert.year,
+        cert.categoryLabel,
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return haystack.includes(query);
+    });
+  }, [activeCategory, searchQuery]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredCertificates.length / CERTS_PER_PAGE)
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * CERTS_PER_PAGE;
+  const paginatedCertificates = filteredCertificates.slice(
+    startIndex,
+    startIndex + CERTS_PER_PAGE
+  );
+
+  const showingFrom = filteredCertificates.length === 0 ? 0 : startIndex + 1;
+  const showingTo = startIndex + paginatedCertificates.length;
+
+  const handleCategoryChange = (catId) => {
+    setActiveCategory(catId);
+    setCurrentPage(1);
+    setModalIndex(null);
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setCurrentPage(1);
+    setModalIndex(null);
+  };
+
+  const handleResetFilters = () => {
+    setActiveCategory("all");
+    setSearchQuery("");
+    setCurrentPage(1);
+    setModalIndex(null);
+  };
+
+  const handleOpenModal = (certificate) => {
+    const idx = filteredCertificates.findIndex((c) => c.id === certificate.id);
+    if (idx !== -1) setModalIndex(idx);
+  };
+
+  const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <section style={styles.page}>
-      <div style={styles.container}>
-        {/* Header */}
-        <h1 style={styles.heading}>
-          Certificates <span>🏅</span>
-        </h1>
-        <p style={styles.subText}>
-          Explore my certifications — technical & others.
-        </p>
+    <MotionConfig reducedMotion="user">
+      <main className="certs-page">
+        <div className="certs-ambient-glow" aria-hidden="true" />
 
-        {/* Tabs */}
-        <div style={styles.tabs}>
-          <button
-            onClick={() => setActiveTab("tech")}
-            style={{
-              ...styles.tabBtn,
-              background: activeTab === "tech" ? "#0ea5e9" : "#1f2933",
-            }}
-          >
-            Tech
-          </button>
-          <button
-            onClick={() => setActiveTab("others")}
-            style={{
-              ...styles.tabBtn,
-              background: activeTab === "others" ? "#0ea5e9" : "#1f2933",
-            }}
-          >
-            Others
-          </button>
-        </div>
+        <div className="certs-viewport-grid">
+          {/* ==================== ROW 1: HEADER & SEARCH ==================== */}
+          <header className="certs-header-row">
+            <div className="certs-header-text">
+              <p className="certs-eyebrow">
+                <span className="certs-eyebrow-line" aria-hidden="true" />
+                PROFESSIONAL DEVELOPMENT
+              </p>
+              <h1 className="certs-title">
+                Certifications &amp;{" "}
+                <span className="certs-title-accent">Achievements.</span>
+              </h1>
+              <p className="certs-subtitle">
+                A showcase of my continuous learning, professional
+                certifications and academic achievements.
+              </p>
+            </div>
 
-        {/* Cards */}
-        <div style={styles.grid}>
-          {certificates
-            .filter((c) => c.type === activeTab)
-            .map((cert) => (
-              <div key={cert.id} style={styles.card}>
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  style={styles.image}
-                />
-
-                <h3 style={styles.cardTitle}>{cert.title}</h3>
-                <p style={styles.meta}>
-                  {cert.org} • {cert.year}
-                </p>
-
+            <div className="certs-search-wrap">
+              <FiSearch className="certs-search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={handleSearchChange}
+                placeholder="Search certificates, org or year..."
+                aria-label="Search certificates"
+                className="certs-search-input"
+              />
+              {searchQuery && (
                 <button
-                  style={styles.viewBtn}
-                  onClick={() => setSelectedCert(cert)}
+                  type="button"
+                  className="certs-search-clear"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setCurrentPage(1);
+                  }}
+                  aria-label="Clear search"
                 >
-                  View
+                  <FiX aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </header>
+
+          {/* ==================== ROW 2: CATEGORY FILTERS ==================== */}
+          <div
+            className="certs-filters"
+            role="group"
+            aria-label="Filter certificates by category"
+          >
+            {CERTIFICATE_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  className={`certs-filter-btn ${isActive ? "is-active" : ""}`}
+                  onClick={() => handleCategoryChange(category.id)}
+                >
+                  <span>{category.label}</span>
+                  <span className="certs-filter-count">
+                    {categoryCounts[category.id]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* ==================== ROW 3: CERTIFICATE CARDS ==================== */}
+          <div className="certs-grid-area">
+            {paginatedCertificates.length > 0 ? (
+              <div
+                className="certs-grid"
+                key={`${activeCategory}-${safePage}`}
+              >
+                {paginatedCertificates.map((cert, index) => (
+                  <CertificateCard
+                    key={cert.id}
+                    certificate={cert}
+                    index={index}
+                    onView={handleOpenModal}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="certs-empty" role="status">
+                <p className="certs-empty-title">No matching certificates</p>
+                <p className="certs-empty-text">
+                  Try clearing your search term or selecting a different
+                  category.
+                </p>
+                <button
+                  type="button"
+                  className="certs-reset-btn"
+                  onClick={handleResetFilters}
+                >
+                  Reset filters
                 </button>
               </div>
-            ))}
-        </div>
-      </div>
-
-      {/* MODAL */}
-      {selectedCert && (
-        <div
-          style={styles.modalOverlay}
-          onClick={() => setSelectedCert(null)}
-        >
-          <div
-            style={styles.modal}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={selectedCert.image}
-              alt={selectedCert.title}
-              style={styles.modalImage}
-            />
-            <h3>{selectedCert.title}</h3>
-            <p style={{ color: "#9ca3af", marginBottom: "16px" }}>
-              {selectedCert.org} • {selectedCert.year}
-            </p>
-
-            <button
-              style={styles.closeBtn}
-              onClick={() => setSelectedCert(null)}
-            >
-              Close
-            </button>
+            )}
           </div>
+
+          {/* ==================== ROW 4: PAGINATION BAR ==================== */}
+          {filteredCertificates.length > 0 && (
+            <nav
+              className="certs-pagination-bar"
+              aria-label="Certificates pagination"
+            >
+              <span className="certs-count-info">
+                Showing{" "}
+                <strong>
+                  {showingFrom}–{showingTo}
+                </strong>{" "}
+                of <strong>{filteredCertificates.length}</strong>{" "}
+                {filteredCertificates.length === 1
+                  ? "certificate"
+                  : "certificates"}
+              </span>
+
+              {totalPages > 1 && (
+                <div className="certs-page-controls">
+                  <button
+                    type="button"
+                    className="certs-page-btn"
+                    onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
+                    disabled={safePage === 1}
+                    aria-label="Previous page"
+                  >
+                    <FiChevronLeft aria-hidden="true" />
+                    <span>Prev</span>
+                  </button>
+
+                  {pageNumbers.map((pageNum) => (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      className={`certs-page-btn ${
+                        pageNum === safePage ? "is-current" : ""
+                      }`}
+                      onClick={() => setCurrentPage(pageNum)}
+                      aria-label={`Page ${pageNum}`}
+                      aria-current={pageNum === safePage ? "page" : undefined}
+                    >
+                      {pageNum}
+                    </button>
+                  ))}
+
+                  <button
+                    type="button"
+                    className="certs-page-btn"
+                    onClick={() =>
+                      setCurrentPage(Math.min(totalPages, safePage + 1))
+                    }
+                    disabled={safePage === totalPages}
+                    aria-label="Next page"
+                  >
+                    <span>Next</span>
+                    <FiChevronRight aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </nav>
+          )}
+
+          {/* ==================== ROW 5: COMPACT FOOTER ==================== */}
+          <footer className="certs-footer">
+            <span>
+              <strong>{CERTIFICATES.length}</strong> verified credentials &amp;
+              achievements
+            </span>
+            <span>© {new Date().getFullYear()} Prabhav Deshpande</span>
+          </footer>
         </div>
-      )}
-    </section>
+
+        {/* ==================== CERTIFICATE LIGHTBOX MODAL ==================== */}
+        <CertificateModal
+          certificates={filteredCertificates}
+          activeIndex={modalIndex}
+          onChangeIndex={setModalIndex}
+          onClose={() => setModalIndex(null)}
+        />
+      </main>
+    </MotionConfig>
   );
 }
 
 export default Certificates;
-
-/* ================= STYLES ================= */
-
-const styles = {
-  page: {
-    marginTop: "40px",
-    padding: "40px",
-    color: "#e5e7eb",
-  },
-  container: {
-    background: "linear-gradient(180deg, #0b0f1a, #020617)",
-    borderRadius: "16px",
-    padding: "40px",
-  },
-  heading: {
-    fontSize: "32px",
-    fontWeight: "700",
-    marginBottom: "10px",
-  },
-  subText: {
-    color: "#9ca3af",
-    marginBottom: "25px",
-  },
-  tabs: {
-    display: "flex",
-    gap: "12px",
-    marginBottom: "30px",
-  },
-  tabBtn: {
-    border: "none",
-    color: "white",
-    padding: "8px 18px",
-    borderRadius: "8px",
-    cursor: "pointer",
-    fontSize: "14px",
-  },
-  grid: {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-    gap: "24px",
-  },
-  card: {
-    background: "#020617",
-    borderRadius: "14px",
-    padding: "18px",
-    boxShadow: "0 0 0 1px rgba(255,255,255,0.05)",
-  },
-  image: {
-    width: "100%",
-    height: "150px",
-    objectFit: "contain",
-    background: "#020617",
-    borderRadius: "10px",
-    marginBottom: "14px",
-  },
-  cardTitle: {
-    fontSize: "16px",
-    fontWeight: "600",
-    marginBottom: "6px",
-  },
-  meta: {
-    fontSize: "13px",
-    color: "#9ca3af",
-    marginBottom: "12px",
-  },
-  viewBtn: {
-    background: "#0ea5e9",
-    border: "none",
-    color: "white",
-    padding: "6px 14px",
-    borderRadius: "6px",
-    cursor: "pointer",
-    fontSize: "13px",
-  },
-
-  /* MODAL STYLES */
-  modalOverlay: {
-    position: "fixed",
-    inset: 0,
-    background: "rgba(0,0,0,0.7)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    zIndex: 999,
-  },
-  modal: {
-    background: "#020617",
-    padding: "24px",
-    borderRadius: "14px",
-    maxWidth: "800px",
-    width: "90%",
-    textAlign: "center",
-  },
-  modalImage: {
-    width: "100%",
-    maxHeight: "80vh",
-    objectFit: "contain",
-    background: "#020617",
-    borderRadius: "10px",
-    marginBottom: "16px",
-  },
-  closeBtn: {
-    background: "#0ea5e9",
-    border: "none",
-    color: "white",
-    padding: "8px 20px",
-    borderRadius: "8px",
-    cursor: "pointer",
-    fontSize: "14px",
-  },
-};

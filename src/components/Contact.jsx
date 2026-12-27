@@ -1,247 +1,183 @@
-
-import React, { useState } from "react";
+import { motion as Motion, MotionConfig, useReducedMotion } from "framer-motion";
 import {
-  FaGithub,
-  FaLinkedinIn,
-  FaEnvelope,
-  FaWhatsapp,
-  FaInstagram,
-  FaFacebookF
-} from "react-icons/fa";
-
-/* ================= GOOGLE SHEETS API ================= */
-
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6LEzm-A5FvJvc0r6QLyrSLqoZiKbwc3YhxHnj9LQ47Jz6cmJHa328Nbzi6IqD36c7/exec";
+  AVAILABILITY_CONFIG,
+  CONTACT_INFO_ITEMS,
+  SOCIAL_LINKS,
+} from "./contact/contactData";
+import ContactForm from "./contact/ContactForm";
+import "./contact/Contact.css";
 
 function Contact() {
-  const [loading, setLoading] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
-  /* ================= FORM SUBMISSION ================= */
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (loading) return;
-
-    const form = e.currentTarget;
-    const formData = new URLSearchParams(new FormData(form));
-
-    setLoading(true);
-
-    try {
-      const response = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error("Request failed");
-      }
-
-      const result = await response.json();
-
-      if (result.status !== "success") {
-        throw new Error("Unable to save message");
-      }
-
-      alert("Thank you! Your message has been sent successfully.");
-
-      form.reset();
-
-    } catch (error) {
-      console.error("Submission error:", error);
-
-      alert(
-        "Could not confirm your submission. Please contact me directly if needed."
-      );
-
-    } finally {
-      setLoading(false);
-    }
-  };
+  const fadeUp = (delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 12 },
+          animate: { opacity: 1, y: 0 },
+          transition: {
+            duration: 0.4,
+            delay,
+            ease: [0.22, 1, 0.36, 1],
+          },
+        };
 
   return (
-    <div style={styles.wrapper}>
-      <div style={styles.container}>
-        <h1 style={styles.heading}>
-          Let’s Connect & Collaborate 💙
-        </h1>
+    <MotionConfig reducedMotion="user">
+      <main className="contact-page">
+        <div className="contact-ambient-bg" aria-hidden="true" />
+        <div className="contact-pattern" aria-hidden="true" />
 
-        <p style={styles.subText}>
-          Whether it’s a new project, a collaboration, or just to say hi —
-          I’d love to hear from you!
-        </p>
+        <div className="contact-viewport-grid">
+          {/* ==================== ROW 1: PAGE HEADING ==================== */}
+          <Motion.header className="contact-header" {...fadeUp(0.02)}>
+            <p className="contact-eyebrow">
+              <span className="contact-eyebrow-line" aria-hidden="true" />
+              GET IN TOUCH
+              <span className="contact-eyebrow-line" aria-hidden="true" />
+            </p>
+            <h1 className="contact-title">
+              Let&apos;s Build Something{" "}
+              <span className="contact-title-accent">Great.</span>
+            </h1>
+            <p className="contact-subtitle">
+              Have an idea, opportunity or collaboration in mind? Let&apos;s
+              connect.
+            </p>
+          </Motion.header>
 
-        {/* Social Icons */}
-        <div style={styles.iconRow}>
-          <SocialIcon
-            icon={<FaGithub />}
-            link="https://github.com/prabhavdeshpande89-hue"
-          />
+          {/* ==================== ROW 2: 40% / 60% TWO-COLUMN ==================== */}
+          <div className="contact-main-grid">
+            {/* LEFT COLUMN (40%) */}
+            <div className="contact-left-col">
+              {/* Contact Information Card */}
+              <Motion.div
+                className="contact-glass-card contact-info-card"
+                role="region"
+                aria-labelledby="contact-info-heading"
+                {...fadeUp(0.08)}
+              >
+                <div>
+                  <h2 id="contact-info-heading" className="contact-card-title">
+                    Let&apos;s Connect
+                  </h2>
+                  <p className="contact-card-desc">
+                    I&apos;m interested in exciting projects, professional
+                    opportunities and meaningful collaborations.
+                  </p>
+                </div>
 
-          <SocialIcon
-            icon={<FaLinkedinIn />}
-            link="https://www.linkedin.com/in/prabhav-deshpande-90b184305/"
-          />
+                <div className="contact-info-list">
+                  {CONTACT_INFO_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.id} className="contact-info-item">
+                        <span className="contact-info-icon" aria-hidden="true">
+                          <Icon />
+                        </span>
+                        <div className="contact-info-meta">
+                          <span className="contact-info-label">
+                            {item.label}
+                          </span>
+                          {item.href ? (
+                            <a
+                              href={item.href}
+                              className="contact-info-value"
+                            >
+                              {item.value}
+                            </a>
+                          ) : (
+                            <span className="contact-info-value">
+                              {item.value}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </Motion.div>
 
-          <SocialIcon
-            icon={<FaEnvelope />}
-            link="mailto:prabhavd2004@gmail.com"
-          />
+              {/* Social Media Card */}
+              <Motion.div
+                className="contact-glass-card contact-social-card"
+                role="region"
+                aria-labelledby="contact-social-heading"
+                {...fadeUp(0.14)}
+              >
+                <h2
+                  id="contact-social-heading"
+                  className="contact-section-label"
+                >
+                  Find Me Online
+                </h2>
+                <div className="contact-social-row">
+                  {SOCIAL_LINKS.map((social) => {
+                    const Icon = social.icon;
+                    return (
+                      <a
+                        key={social.id}
+                        href={social.href}
+                        target={social.external ? "_blank" : undefined}
+                        rel={
+                          social.external ? "noopener noreferrer" : undefined
+                        }
+                        className="contact-social-btn"
+                        aria-label={social.tooltip}
+                        title={social.tooltip}
+                        data-tooltip={social.label}
+                      >
+                        <Icon aria-hidden="true" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </Motion.div>
 
-          <SocialIcon
-            icon={<FaWhatsapp />}
-            link="https://wa.me/9481265714"
-          />
+              {/* Availability Card (configurable via AVAILABILITY_CONFIG) */}
+              <Motion.div
+                className="contact-glass-card contact-availability-card"
+                role="status"
+                aria-live="polite"
+                {...fadeUp(0.2)}
+              >
+                <span className="contact-status-dot-wrap" aria-hidden="true">
+                  {AVAILABILITY_CONFIG.isAvailable && (
+                    <span className="contact-status-ping" />
+                  )}
+                  <span
+                    className={`contact-status-dot${
+                      AVAILABILITY_CONFIG.isAvailable ? "" : " is-unavailable"
+                    }`}
+                  />
+                </span>
+                <div>
+                  <h2 className="contact-availability-title">
+                    {AVAILABILITY_CONFIG.heading}
+                  </h2>
+                  <p className="contact-availability-desc">
+                    {AVAILABILITY_CONFIG.description}
+                  </p>
+                </div>
+              </Motion.div>
+            </div>
 
-          <SocialIcon
-            icon={<FaInstagram />}
-            link="https://instagram.com/__mr.road.hunter__"
-          />
+            {/* RIGHT COLUMN (60%) */}
+            <Motion.div className="contact-right-col" {...fadeUp(0.12)}>
+              <ContactForm shouldReduceMotion={shouldReduceMotion} />
+            </Motion.div>
+          </div>
+
+          {/* ==================== ROW 3: COMPACT FOOTER ==================== */}
+          <footer className="contact-footer">
+            <span>Prabhav Deshpande — Get In Touch</span>
+            <span>© {new Date().getFullYear()} Prabhav Deshpande</span>
+          </footer>
         </div>
-
-        {/* Contact Form */}
-        <form style={styles.form} onSubmit={handleSubmit}>
-
-          <input
-            style={styles.input}
-            name="name"
-            placeholder="Your Name"
-            required
-          />
-
-          <input
-            style={styles.input}
-            name="contact"
-            placeholder="Your Email or Phone"
-            required
-          />
-
-          <input
-            style={styles.input}
-            name="subject"
-            placeholder="Subject"
-            required
-          />
-
-          <textarea
-            style={styles.textarea}
-            name="message"
-            placeholder="Your Message..."
-            rows="5"
-            required
-          />
-
-          <button
-            type="submit"
-            style={styles.button}
-            disabled={loading}
-          >
-            {loading ? "⏳ Sending Message..." : "🚀 Send Message"}
-          </button>
-
-        </form>
-      </div>
-    </div>
+      </main>
+    </MotionConfig>
   );
 }
-
-function SocialIcon({ icon, link }) {
-  return (
-    <a
-      href={link}
-      target="_blank"
-      rel="noreferrer"
-      style={styles.icon}
-    >
-      {icon}
-    </a>
-  );
-}
-
-/* ================= EXISTING STYLES ================= */
-
-const styles = {
-  wrapper: {
-    minHeight: "100vh",
-    background: "linear-gradient(135deg, #02141c, #000000)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: "40px 20px",
-  },
-  container: {
-    width: "100%",
-    maxWidth: "800px",
-    textAlign: "center",
-    fontFamily: "Poppins, sans-serif",
-  },
-  heading: {
-    fontSize: "42px",
-    fontWeight: "600",
-    color: "#00d9ff",
-    marginBottom: "15px",
-    textShadow: "0 0 15px rgba(0, 217, 255, 0.6)",
-  },
-  subText: {
-    color: "#cfcfcf",
-    marginBottom: "40px",
-    lineHeight: "1.6",
-  },
-  iconRow: {
-    display: "flex",
-    justifyContent: "center",
-    gap: "20px",
-    marginBottom: "40px",
-    flexWrap: "wrap",
-  },
-  icon: {
-    width: "55px",
-    height: "55px",
-    borderRadius: "50%",
-    border: "2px solid #00d9ff",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    color: "#ffffff",
-    fontSize: "20px",
-    transition: "0.3s ease",
-    textDecoration: "none",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "20px",
-  },
-  input: {
-    padding: "15px",
-    borderRadius: "10px",
-    border: "none",
-    background: "rgba(255,255,255,0.05)",
-    color: "#fff",
-    outline: "none",
-    fontSize: "14px",
-  },
-  textarea: {
-    padding: "15px",
-    borderRadius: "10px",
-    border: "none",
-    background: "rgba(255,255,255,0.05)",
-    color: "#fff",
-    outline: "none",
-    fontSize: "14px",
-  },
-  button: {
-    padding: "15px",
-    borderRadius: "10px",
-    border: "none",
-    fontSize: "16px",
-    fontWeight: "500",
-    background: "linear-gradient(90deg, #00d9ff, #00ffa3)",
-    color: "#000",
-    cursor: "pointer",
-    transition: "0.3s ease",
-  },
-};
 
 export default Contact;

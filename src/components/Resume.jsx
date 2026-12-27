@@ -1,293 +1,504 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  AnimatePresence,
+  motion as Motion,
+  MotionConfig,
+  useReducedMotion,
+} from "framer-motion";
+import { FaGithub, FaGraduationCap, FaLinkedinIn } from "react-icons/fa";
+import {
+  FiArrowRight,
+  FiBriefcase,
+  FiCode,
+  FiCompass,
+  FiDownload,
+  FiExternalLink,
+  FiEye,
+  FiFileText,
+  FiFolder,
+  FiMail,
+  FiMapPin,
+  FiPhone,
+} from "react-icons/fi";
+import { PROJECTS } from "./projects/projectsData";
+import ResumePdfModal from "./resume/ResumePdfModal";
+import {
+  EDUCATION_TIMELINE,
+  EXPERIENCE_ITEMS,
+  OVERVIEW_DOMAINS,
+  PROFILE_INFO,
+  RESUME_FILE_NAME,
+  RESUME_PDF_PATH,
+  RESUME_SKILL_GROUPS,
+  SUMMARY_TEXT,
+} from "./resume/resumeData";
+import "./resume/Resume.css";
 
-export default function Resume() {
-  const styles = {
-    page: {
-      padding: "3rem",
-      paddingTop: "6rem",
-      color: "#eaeaea",
-      background: "radial-gradient(circle at top, #0f2027, #000)",
-      fontFamily: "Inter, sans-serif",
-      minHeight: "100vh",
-    },
+const TABS = [
+  { id: "overview", label: "Overview", icon: FiCompass },
+  { id: "education", label: "Education", icon: FaGraduationCap },
+  { id: "experience", label: "Experience", icon: FiBriefcase },
+  { id: "projects", label: "Projects", icon: FiFolder },
+  { id: "skills", label: "Technical Skills", icon: FiCode },
+];
 
-    header: { marginBottom: "2rem" },
-    title: {
-      color: "#00d4ff",
-      fontSize: "2.2rem",
-      marginBottom: "0.3rem",
-    },
-    subtitle: { opacity: 0.7 },
+function Resume() {
+  const [activeTab, setActiveTab] = useState("overview");
+  const [isPdfOpen, setIsPdfOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
-    topGrid: {
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-      gap: "2rem",
-      marginTop: "2rem",
-    },
+  // Select top 4 prioritized projects directly from existing centralized data
+  const featuredProjects = PROJECTS.slice(0, 4);
 
-    card: {
-      background: "rgba(255,255,255,0.05)",
-      padding: "1.5rem",
-      borderRadius: "14px",
-      backdropFilter: "blur(12px)",
-      boxShadow: "0 0 30px rgba(0,0,0,0.6)",
-    },
-
-    sectionTitle: {
-      color: "#00d4ff",
-      marginBottom: "0.8rem",
-    },
-    name: {
-      fontSize: "1.5rem",
-      fontWeight: "600",
-      marginBottom: "0.3rem",
-    },
-    role: { opacity: 0.8, marginBottom: "0.8rem" },
-    info: {
-      fontSize: "0.9rem",
-      opacity: 0.85,
-      marginBottom: "0.4rem",
-    },
-
-    list: { paddingLeft: "1.2rem", lineHeight: 1.8 },
-
-    skillsWrap: {
-      display: "flex",
-      flexWrap: "wrap",
-      gap: "10px",
-    },
-    skill: {
-      padding: "6px 14px",
-      background: "#111",
-      borderRadius: "20px",
-      fontSize: "0.85rem",
-      border: "1px solid rgba(0,212,255,0.25)",
-    },
-
-    divider: { marginTop: "2rem" },
-
-    educationItem: {
-      marginBottom: "1.5rem",
-      lineHeight: 1.7,
-    },
-
-    status: {
-      display: "inline-block",
-      color: "#00d4ff",
-      fontSize: "0.8rem",
-      border: "1px solid rgba(0,212,255,0.3)",
-      padding: "4px 12px",
-      borderRadius: "20px",
-      marginTop: "8px",
-    },
-
-    pdfWrapper: { marginTop: "2rem" },
-
-    pdf: {
-      width: "100%",
-      height: "700px",
-      borderRadius: "14px",
-      background: "#222",
-      border: "none",
-    },
-
-    download: {
-      display: "inline-block",
-      marginTop: "1.5rem",
-      padding: "12px 22px",
-      background: "linear-gradient(135deg, #00d4ff, #007cf0)",
-      color: "#000",
-      borderRadius: "12px",
-      fontWeight: "600",
-      textDecoration: "none",
-      marginRight: "10px",
-    },
-  };
-
-  const resumePath =
-    `${import.meta.env.BASE_URL}Prabhav_Deshpande_Resume_Final.pdf?v=6`;
+  const paneMotion = shouldReduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 8 },
+        animate: { opacity: 1, y: 0 },
+        exit: { opacity: 0, y: -6 },
+        transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+      };
 
   return (
-    <section style={styles.page}>
+    <MotionConfig reducedMotion="user">
+      <main className="resume-page">
+        <div className="resume-ambient-glow" aria-hidden="true" />
 
-      {/* HEADER */}
-      <div style={styles.header}>
-        <h1 style={styles.title}>📄 Resume</h1>
-        <p style={styles.subtitle}>
-          A quick glance at my academic journey, technical expertise and projects.
-        </p>
-      </div>
+        <div className="resume-viewport-grid">
+          {/* ==================== ROW 1: HEADING & DOWNLOAD CTA ==================== */}
+          <header className="resume-header">
+            <div className="resume-header-text">
+              <p className="resume-eyebrow">
+                <span className="resume-eyebrow-line" aria-hidden="true" />
+                PROFESSIONAL PROFILE
+              </p>
+              <h1 className="resume-title">
+                Resume &amp;{" "}
+                <span className="resume-title-accent">Career.</span>
+              </h1>
+              <p className="resume-subtitle">
+                Explore my academic journey, professional experience and
+                technical expertise.
+              </p>
+            </div>
 
-      {/* PROFILE + PROFESSIONAL SUMMARY */}
-      <div style={styles.topGrid}>
+            <a
+              href={RESUME_PDF_PATH}
+              download={RESUME_FILE_NAME}
+              className="resume-btn resume-btn-primary"
+            >
+              <FiDownload aria-hidden="true" />
+              <span>Download Resume</span>
+            </a>
+          </header>
 
-        <div style={styles.card}>
-          <h2 style={styles.name}>Prabhav Deshpande</h2>
+          {/* ==================== ROW 2: PROFILE + SUMMARY ==================== */}
+          <div className="resume-top-grid">
+            <section
+              className="resume-glass-card"
+              aria-label="Profile contact details"
+            >
+              <div className="resume-profile-head">
+                <div>
+                  <h2 className="resume-profile-name">{PROFILE_INFO.name}</h2>
+                  <p className="resume-profile-role">{PROFILE_INFO.role}</p>
+                </div>
 
-          <p style={styles.role}>
-            MCA Student | AI & ML | Full-Stack Developer | Data Analytics
-          </p>
+                <div className="resume-profile-socials">
+                  <a
+                    href={PROFILE_INFO.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile"
+                    title="GitHub"
+                    className="resume-social-link"
+                  >
+                    <FaGithub aria-hidden="true" />
+                  </a>
+                  <a
+                    href={PROFILE_INFO.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile"
+                    title="LinkedIn"
+                    className="resume-social-link"
+                  >
+                    <FaLinkedinIn aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
 
-          <p style={styles.info}>📍 Hosapete, Karnataka</p>
-          <p style={styles.info}>📧 prabhavd2004@gmail.com</p>
-          <p style={styles.info}>📞 +91 9481265714</p>
+              <div className="resume-contact-list">
+                <span className="resume-contact-item">
+                  <FiMapPin className="resume-contact-icon" aria-hidden="true" />
+                  <span>{PROFILE_INFO.location}</span>
+                </span>
+                <a
+                  href={`mailto:${PROFILE_INFO.email}`}
+                  className="resume-contact-item"
+                >
+                  <FiMail className="resume-contact-icon" aria-hidden="true" />
+                  <span>{PROFILE_INFO.email}</span>
+                </a>
+                <a
+                  href={PROFILE_INFO.phoneHref}
+                  className="resume-contact-item"
+                >
+                  <FiPhone className="resume-contact-icon" aria-hidden="true" />
+                  <span>{PROFILE_INFO.phone}</span>
+                </a>
+              </div>
+            </section>
+
+            <section
+              className="resume-glass-card"
+              aria-label="Professional summary"
+            >
+              <div className="resume-summary-head">
+                <h2 className="resume-card-eyebrow">Professional Summary</h2>
+                <span className="resume-cgpa-badge">
+                  BCA Hons · CGPA {SUMMARY_TEXT.cgpa}
+                </span>
+              </div>
+              <p className="resume-summary-text">
+                {SUMMARY_TEXT.beforeCgpa}
+                <strong>{SUMMARY_TEXT.cgpa}</strong>
+                {SUMMARY_TEXT.afterCgpa}
+              </p>
+            </section>
+          </div>
+
+          {/* ==================== ROW 3: NAVIGATION TABS ==================== */}
+          <div
+            className="resume-tabs"
+            role="tablist"
+            aria-label="Resume sections"
+          >
+            {TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`resume-tab-btn ${isActive ? "is-active" : ""}`}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  <Icon aria-hidden="true" />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* ==================== ROW 4: DYNAMIC TAB PANEL ==================== */}
+          <section className="resume-content-panel" role="tabpanel">
+            <AnimatePresence mode="wait">
+              {activeTab === "overview" && (
+                <Motion.div
+                  key="overview"
+                  className="resume-tab-pane"
+                  {...paneMotion}
+                >
+                  <div className="resume-overview-grid">
+                    <div className="resume-mini-box">
+                      <div className="resume-mini-head">
+                        <FaGraduationCap aria-hidden="true" />
+                        <span>Current Academic Status</span>
+                      </div>
+                      <p className="resume-mini-title">
+                        Master of Computer Applications (MCA)
+                      </p>
+                      <p className="resume-mini-sub">
+                        Chanakya University, Bengaluru · 2026 – Present
+                      </p>
+                    </div>
+
+                    <div className="resume-mini-box">
+                      <div className="resume-mini-head">
+                        <FaGraduationCap aria-hidden="true" />
+                        <span>Completed Degree</span>
+                      </div>
+                      <p className="resume-mini-title">
+                        BCA (Honours) — CGPA 8.14 / 10
+                      </p>
+                      <p className="resume-mini-sub">
+                        Chanakya University, Bengaluru · 2022 – 2026
+                      </p>
+                    </div>
+
+                    <div className="resume-mini-box">
+                      <div className="resume-mini-head">
+                        <FiBriefcase aria-hidden="true" />
+                        <span>Professional Experience</span>
+                      </div>
+                      <p className="resume-mini-title">
+                        App Admin Intern — Daivbharathi
+                      </p>
+                      <p className="resume-mini-sub">
+                        Dec 2025 – Present · Operations &amp; backend config
+                      </p>
+                    </div>
+
+                    <div className="resume-mini-box">
+                      <div className="resume-mini-head">
+                        <FiCode aria-hidden="true" />
+                        <span>Primary Technical Domains</span>
+                      </div>
+                      <div className="resume-domain-pills">
+                        {OVERVIEW_DOMAINS.map((domain) => (
+                          <span key={domain} className="resume-chip">
+                            {domain}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </Motion.div>
+              )}
+
+              {activeTab === "education" && (
+                <Motion.div
+                  key="education"
+                  className="resume-tab-pane"
+                  {...paneMotion}
+                >
+                  <div className="resume-pane-head">
+                    <h3 className="resume-pane-title">
+                      <FaGraduationCap aria-hidden="true" />
+                      <span>Academic Timeline</span>
+                    </h3>
+                  </div>
+
+                  <div className="resume-timeline">
+                    {EDUCATION_TIMELINE.map((item) => (
+                      <div key={item.degree} className="resume-timeline-item">
+                        <span
+                          className="resume-timeline-dot"
+                          aria-hidden="true"
+                        />
+                        <div className="resume-tl-top">
+                          <h4 className="resume-tl-title">{item.degree}</h4>
+                          <div className="resume-tl-badges">
+                            <span className="resume-chip resume-chip-muted">
+                              {item.period}
+                            </span>
+                            <span className="resume-chip">{item.status}</span>
+                          </div>
+                        </div>
+                        <p className="resume-tl-org">{item.institution}</p>
+                        {item.highlight && (
+                          <span className="resume-chip">{item.highlight}</span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </Motion.div>
+              )}
+
+              {activeTab === "experience" && (
+                <Motion.div
+                  key="experience"
+                  className="resume-tab-pane"
+                  {...paneMotion}
+                >
+                  <div className="resume-pane-head">
+                    <h3 className="resume-pane-title">
+                      <FiBriefcase aria-hidden="true" />
+                      <span>Experience &amp; Internships</span>
+                    </h3>
+                  </div>
+
+                  <div className="resume-timeline">
+                    {EXPERIENCE_ITEMS.map((item) => (
+                      <div
+                        key={`${item.role}-${item.organization}`}
+                        className="resume-timeline-item"
+                      >
+                        <span
+                          className="resume-timeline-dot"
+                          aria-hidden="true"
+                        />
+                        <div className="resume-tl-top">
+                          <h4 className="resume-tl-title">{item.role}</h4>
+                          <div className="resume-tl-badges">
+                            <span className="resume-chip resume-chip-muted">
+                              {item.period}
+                            </span>
+                            <span className="resume-chip">{item.type}</span>
+                          </div>
+                        </div>
+                        <p className="resume-tl-org">{item.organization}</p>
+                        {item.description && (
+                          <p className="resume-tl-desc">{item.description}</p>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </Motion.div>
+              )}
+
+              {activeTab === "projects" && (
+                <Motion.div
+                  key="projects"
+                  className="resume-tab-pane"
+                  {...paneMotion}
+                >
+                  <div className="resume-pane-head">
+                    <h3 className="resume-pane-title">
+                      <FiFolder aria-hidden="true" />
+                      <span>Selected Projects</span>
+                    </h3>
+                    <Link to="/projects" className="resume-inline-link">
+                      <span>View All Projects</span>
+                      <FiArrowRight aria-hidden="true" />
+                    </Link>
+                  </div>
+
+                  <div className="resume-projects-grid">
+                    {featuredProjects.map((project) => (
+                      <article key={project.id} className="resume-proj-card">
+                        <div className="resume-proj-head">
+                          <h4 className="resume-proj-title">{project.title}</h4>
+                          <div className="resume-proj-links">
+                            {project.githubUrl && (
+                              <a
+                                href={project.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${project.title} GitHub repository`}
+                                className="resume-proj-icon-link"
+                              >
+                                <FaGithub aria-hidden="true" />
+                              </a>
+                            )}
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${project.title} live demo`}
+                                className="resume-proj-icon-link"
+                              >
+                                <FiExternalLink aria-hidden="true" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                        <p className="resume-proj-desc">
+                          {project.description}
+                        </p>
+                        <div className="resume-proj-tags">
+                          {project.technologies.slice(0, 4).map((tech) => (
+                            <span key={tech} className="resume-mini-tag">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </Motion.div>
+              )}
+
+              {activeTab === "skills" && (
+                <Motion.div
+                  key="skills"
+                  className="resume-tab-pane"
+                  {...paneMotion}
+                >
+                  <div className="resume-pane-head">
+                    <h3 className="resume-pane-title">
+                      <FiCode aria-hidden="true" />
+                      <span>Technical Skills Snapshot</span>
+                    </h3>
+                    <Link to="/skills" className="resume-inline-link">
+                      <span>View All Skills</span>
+                      <FiArrowRight aria-hidden="true" />
+                    </Link>
+                  </div>
+
+                  <div className="resume-skills-grid">
+                    {RESUME_SKILL_GROUPS.map((group) => (
+                      <div key={group.id} className="resume-skill-group">
+                        <h4 className="resume-skill-group-title">
+                          {group.title}
+                        </h4>
+                        <div className="resume-skill-list">
+                          {group.items.map((skill) => {
+                            const Icon = skill.icon;
+                            return (
+                              <span
+                                key={skill.name}
+                                className="resume-skill-pill"
+                              >
+                                <Icon
+                                  style={{ color: skill.color }}
+                                  aria-hidden="true"
+                                />
+                                <span>{skill.name}</span>
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </Motion.div>
+              )}
+            </AnimatePresence>
+          </section>
+
+          {/* ==================== ROW 5: HORIZONTAL RESUME PDF BAR ==================== */}
+          <div className="resume-doc-bar" aria-label="Resume document actions">
+            <div className="resume-doc-left">
+              <span className="resume-doc-icon" aria-hidden="true">
+                <FiFileText />
+              </span>
+              <div>
+                <p className="resume-doc-title">My Professional Resume</p>
+                <p className="resume-doc-sub">{RESUME_FILE_NAME} · PDF</p>
+              </div>
+            </div>
+
+            <div className="resume-doc-actions">
+              <button
+                type="button"
+                className="resume-btn resume-btn-secondary"
+                onClick={() => setIsPdfOpen(true)}
+              >
+                <FiEye aria-hidden="true" />
+                <span>View Resume</span>
+              </button>
+              <a
+                href={RESUME_PDF_PATH}
+                download={RESUME_FILE_NAME}
+                className="resume-btn resume-btn-primary"
+              >
+                <FiDownload aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+            </div>
+          </div>
+
+          {/* ==================== ROW 6: COMPACT FOOTER ==================== */}
+          <footer className="resume-footer">
+            <span>Prabhav Deshpande — Curriculum Vitae</span>
+            <span>© {new Date().getFullYear()} Prabhav Deshpande</span>
+          </footer>
         </div>
 
-        <div style={styles.card}>
-          <h3 style={styles.sectionTitle}>Professional Summary</h3>
-
-          <p style={{ lineHeight: 1.7 }}>
-            Computer Applications graduate with a BCA Honours degree
-            and CGPA of 8.14, currently pursuing MCA at Chanakya
-            University. Interested in Artificial Intelligence,
-            Machine Learning, Data Analytics and Full-Stack Development.
-            Experienced in building AI-powered applications, REST APIs,
-            data-driven solutions and cloud-based systems using modern
-            technologies. Passionate about developing scalable,
-            practical solutions and continuously exploring emerging
-            technologies.
-          </p>
-        </div>
-
-      </div>
-
-      {/* EDUCATION */}
-      <div style={{ ...styles.card, ...styles.divider }}>
-        <h3 style={styles.sectionTitle}>🎓 Education</h3>
-
-        <div style={styles.educationItem}>
-          <h3>Master of Computer Applications (MCA)</h3>
-          <p>Chanakya University, Bengaluru</p>
-          <span style={styles.status}>Currently Pursuing</span>
-        </div>
-
-        <div style={styles.educationItem}>
-          <h3>
-            Bachelor of Computer Applications (Honours)
-          </h3>
-          <p>Chanakya University, Bengaluru</p>
-          <p>CGPA: <strong>8.14 / 10</strong></p>
-          <span style={styles.status}>
-            Successfully Completed | 2026
-          </span>
-        </div>
-      </div>
-
-      {/* PROJECTS */}
-      <div style={{ ...styles.card, ...styles.divider }}>
-        <h3 style={styles.sectionTitle}>💼 Key Projects</h3>
-
-        <ul style={styles.list}>
-          <li>
-            <strong>VideoNote AI</strong> – AI-powered YouTube
-            transcription and structured note generation platform.
-          </li>
-
-          <li>
-            <strong>Skillora – AI Learning Marketplace</strong> –
-            AI-powered educational resource discovery and learning
-            assistance platform with PayPal integration.
-          </li>
-
-          <li>
-            <strong>Universal File to PDF Converter</strong> –
-            Full-stack document conversion application.
-          </li>
-
-          <li>
-            <strong>Cloud-Based RBAC System</strong> –
-            Role-based access control application using cloud
-            technologies.
-          </li>
-
-          <li>
-            <strong>Telecom Churn Analysis</strong> –
-            Customer churn analysis using data analytics and
-            machine learning.
-          </li>
-
-          <li>
-            <strong>Real-Time Weather Analytics</strong> –
-            Weather data processing and visualization project.
-          </li>
-        </ul>
-      </div>
-
-      {/* SKILLS */}
-      <div style={{ ...styles.card, ...styles.divider }}>
-        <h3 style={styles.sectionTitle}>🛠 Technical Skills</h3>
-
-        <div style={styles.skillsWrap}>
-          {[
-            "Python",
-            "Java",
-            "C/C++",
-            "JavaScript",
-            "TypeScript",
-            "React.js",
-            "FastAPI",
-            "Node.js",
-            "SQL",
-            "MongoDB",
-            "Power BI",
-            "Pandas",
-            "NumPy",
-            "Machine Learning",
-            "Generative AI",
-            "Git & GitHub",
-            "AWS",
-            "Linux",
-            "Tailwind CSS",
-          ].map((skill) => (
-            <span key={skill} style={styles.skill}>
-              {skill}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* EXPERIENCE */}
-      <div style={{ ...styles.card, ...styles.divider }}>
-        <h3 style={styles.sectionTitle}>💼 Experience</h3>
-
-        <h3>App Admin Intern</h3>
-        <p>Daivbharathi | Dec 2025 – Present</p>
-
-        <p style={{ lineHeight: 1.7, marginTop: "10px" }}>
-          Managing application content, backend configurations,
-          and coordinating with the development team to support
-          smooth platform operations.
-        </p>
-      </div>
-
-      {/* RESUME PDF */}
-      <div style={styles.pdfWrapper}>
-        <h3 style={styles.sectionTitle}>📄 Download My Resume</h3>
-
-        <iframe
-          src={resumePath}
-          title="Prabhav Deshpande Resume"
-          style={styles.pdf}
+        {/* ==================== PDF VIEWER MODAL ==================== */}
+        <ResumePdfModal
+          isOpen={isPdfOpen}
+          onClose={() => setIsPdfOpen(false)}
         />
-
-        <a
-          href={resumePath}
-          target="_blank"
-          rel="noopener noreferrer"
-          style={styles.download}
-        >
-          📄 View Resume
-        </a>
-
-        <a
-          href={resumePath}
-          download
-          style={styles.download}
-        >
-          ⬇ Download Resume
-        </a>
-      </div>
-
-    </section>
+      </main>
+    </MotionConfig>
   );
 }
+
+export default Resume;

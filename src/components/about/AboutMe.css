@@ -1,0 +1,727 @@
+/* =====================================================================
+   ABOUT ME PAGE SCOPED STYLES — SINGLE-SCREEN DESKTOP VIEWPORT
+   Preserves existing palette strictly:
+   - Navy base: #020617
+   - Dark green gradient stop: #022c22
+   - Primary cyan accent: #22d3ee
+   - Secondary cyan button stop: #38bdf8
+   - Neutral text: #ffffff / #e5e7eb / #94a3b8
+   ===================================================================== */
+
+.about-page {
+  --ab-nav-h: 64px;
+  position: relative;
+  width: 100%;
+  color: #e5e7eb;
+  isolation: isolate;
+}
+
+.about-ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      620px circle at 14% 20%,
+      rgba(2, 44, 34, 0.56),
+      transparent 72%
+    ),
+    radial-gradient(
+      520px circle at 86% 16%,
+      rgba(34, 211, 238, 0.08),
+      transparent 68%
+    ),
+    radial-gradient(
+      560px circle at 76% 86%,
+      rgba(2, 44, 34, 0.36),
+      transparent 72%
+    );
+}
+
+/* Subtle architectural dot pattern */
+.about-pattern {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.22;
+  background-image: radial-gradient(
+    rgba(34, 211, 238, 0.16) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+}
+
+/* True Single-Screen Desktop Grid */
+.about-viewport-grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(var(--ab-nav-h) + clamp(10px, 1.5dvh, 20px))
+    clamp(20px, 3.6vw, 40px)
+    clamp(10px, 1.4dvh, 16px);
+  display: grid;
+  grid-template-rows: auto auto auto auto auto;
+  align-content: center;
+  gap: clamp(12px, 2dvh, 22px);
+}
+
+/* =====================================================================
+   ROW 1: CENTERED HEADING
+   ===================================================================== */
+
+.about-header {
+  text-align: center;
+}
+
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #22d3ee;
+}
+
+.about-eyebrow-line {
+  width: 22px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: rgba(34, 211, 238, 0.56);
+}
+
+.about-title {
+  margin: 0 0 3px;
+  font-size: clamp(1.75rem, min(3vw, 4.6dvh), 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  color: #e5e7eb;
+}
+
+.about-title-accent {
+  background: linear-gradient(120deg, #22d3ee 10%, #38bdf8 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-subtitle {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.05vw, 0.96rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #94a3b8;
+}
+
+/* =====================================================================
+   ROW 2: BALANCED TWO-COLUMN MAIN (STORY | MY JOURNEY)
+   ===================================================================== */
+
+.about-main-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 22px);
+  align-items: stretch;
+}
+
+.about-glass-card {
+  min-height: 0;
+  border-radius: 20px;
+  padding: clamp(14px, 2dvh, 22px) clamp(18px, 2.2vw, 24px);
+  background: linear-gradient(
+    158deg,
+    rgba(2, 44, 34, 0.25) 0%,
+    rgba(2, 6, 23, 0.68) 54%,
+    rgba(2, 6, 23, 0.86) 100%
+  );
+  border: 1px solid rgba(34, 211, 238, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 18px 40px -24px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+/* Left Column: Identity + My Story */
+.about-identity-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(10px, 1.4dvh, 14px);
+  padding-bottom: clamp(8px, 1.2dvh, 12px);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.14);
+}
+
+.about-monogram {
+  width: clamp(46px, 6.2dvh, 54px);
+  height: clamp(46px, 6.2dvh, 54px);
+  border-radius: 14px;
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(2, 44, 34, 0.92),
+    rgba(2, 6, 23, 0.95)
+  );
+  border: 1.5px solid rgba(34, 211, 238, 0.45);
+  box-shadow: 0 0 22px -6px rgba(34, 211, 238, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #22d3ee;
+  flex-shrink: 0;
+}
+
+.about-name {
+  margin: 0 0 2px;
+  font-size: clamp(1.12rem, 1.55vw, 1.32rem);
+  font-weight: 800;
+  color: #e5e7eb;
+  letter-spacing: -0.015em;
+}
+
+.about-role {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #22d3ee;
+}
+
+.about-section-label {
+  margin: 0 0 clamp(6px, 0.9dvh, 10px);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #22d3ee;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.about-story-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1dvh, 10px);
+  margin-bottom: clamp(10px, 1.4dvh, 14px);
+}
+
+.about-story-p {
+  margin: 0;
+  font-size: clamp(0.8rem, min(0.95vw, 1.65dvh), 0.9rem);
+  line-height: 1.55;
+  color: #94a3b8;
+}
+
+.about-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.about-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #e5e7eb;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+}
+
+/* Right Column: My Journey Timeline */
+.about-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.3dvh, 13px);
+  padding-left: 20px;
+  border-left: 2px solid rgba(34, 211, 238, 0.28);
+  margin-top: 2px;
+}
+
+.about-tl-item {
+  position: relative;
+  padding: clamp(9px, 1.35dvh, 13px) 15px;
+  border-radius: 13px;
+  background: rgba(2, 6, 23, 0.58);
+  border: 1px solid rgba(34, 211, 238, 0.14);
+  transition: border-color 0.22s ease;
+}
+
+.about-tl-item:hover {
+  border-color: rgba(34, 211, 238, 0.36);
+}
+
+.about-tl-dot {
+  position: absolute;
+  left: -27px;
+  top: 15px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.16);
+}
+
+.about-tl-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.about-tl-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.about-tl-icon {
+  color: #22d3ee;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.about-tl-title {
+  margin: 0;
+  font-size: clamp(0.84rem, 1vw, 0.93rem);
+  font-weight: 700;
+  color: #e5e7eb;
+  line-height: 1.28;
+}
+
+.about-tl-status {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #22d3ee;
+  background: rgba(34, 211, 238, 0.09);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.about-tl-meta {
+  margin: 0 0 3px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.about-tl-detail {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.42;
+  color: #94a3b8;
+}
+
+.about-tl-cgpa {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  background: rgba(2, 44, 34, 0.65);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* =====================================================================
+   ROW 3: BEYOND THE CODE (4 HORIZONTAL INTEREST CARDS)
+   ===================================================================== */
+
+.about-beyond-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1dvh, 9px);
+}
+
+.about-beyond-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 16px);
+}
+
+.about-interest-card {
+  position: relative;
+  border-radius: 15px;
+  padding: clamp(10px, 1.4dvh, 14px) 15px;
+  background: linear-gradient(
+    158deg,
+    rgba(2, 44, 34, 0.22) 0%,
+    rgba(2, 6, 23, 0.66) 54%,
+    rgba(2, 6, 23, 0.84) 100%
+  );
+  border: 1px solid rgba(34, 211, 238, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.about-interest-card:hover,
+.about-interest-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.44);
+  box-shadow:
+    0 14px 30px -18px rgba(0, 0, 0, 0.84),
+    0 0 20px -12px rgba(34, 211, 238, 0.28);
+  outline: none;
+}
+
+a.about-interest-card:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.about-interest-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  color: #22d3ee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.12rem;
+  flex-shrink: 0;
+}
+
+.about-interest-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.about-interest-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.about-interest-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #e5e7eb;
+}
+
+.about-interest-arrow {
+  color: #22d3ee;
+  font-size: 0.84rem;
+  transition: transform 0.2s ease;
+}
+
+a.about-interest-card:hover .about-interest-arrow {
+  transform: translateX(3px);
+}
+
+.about-interest-desc {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+
+/* =====================================================================
+   ROW 4: MY VISION + CTA BUTTONS
+   ===================================================================== */
+
+.about-vision-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: clamp(11px, 1.5dvh, 16px) clamp(18px, 2.2vw, 24px);
+  border-radius: 17px;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 44, 34, 0.32) 0%,
+    rgba(2, 6, 23, 0.74) 55%,
+    rgba(2, 44, 34, 0.28) 100%
+  );
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.about-vision-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
+
+.about-vision-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: #22d3ee;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.22rem;
+  flex-shrink: 0;
+}
+
+.about-vision-heading {
+  margin: 0 0 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #22d3ee;
+}
+
+.about-vision-text {
+  margin: 0;
+  font-size: clamp(0.8rem, 0.96vw, 0.88rem);
+  line-height: 1.48;
+  color: #e5e7eb;
+}
+
+.about-cta-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.about-btn:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
+.about-btn-primary {
+  background: linear-gradient(135deg, #22d3ee 0%, #38bdf8 100%);
+  color: #020617;
+  box-shadow: 0 8px 20px -8px rgba(34, 211, 238, 0.42);
+}
+
+.about-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(34, 211, 238, 0.54);
+}
+
+.about-btn-secondary {
+  background: rgba(2, 6, 23, 0.68);
+  border: 1px solid rgba(34, 211, 238, 0.34);
+  color: #e5e7eb;
+}
+
+.about-btn-secondary:hover {
+  transform: translateY(-1px);
+  border-color: #22d3ee;
+  color: #22d3ee;
+  background: rgba(2, 44, 34, 0.56);
+}
+
+/* =====================================================================
+   ROW 5: COMPACT FOOTER
+   ===================================================================== */
+
+.about-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.76rem;
+  color: #94a3b8;
+  padding: 0 4px;
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS (LAPTOP COMPACT, TABLET & MOBILE)
+   ===================================================================== */
+
+@media (min-width: 1024px) and (max-height: 790px) {
+  .about-viewport-grid {
+    padding-top: calc(var(--ab-nav-h) + 8px);
+    padding-bottom: 10px;
+    gap: 8px;
+  }
+
+  .about-title {
+    font-size: 1.85rem;
+  }
+
+  .about-glass-card {
+    padding: 12px 18px;
+  }
+
+  .about-identity-row {
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+  }
+
+  .about-monogram {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  .about-story-p {
+    font-size: 0.79rem;
+    line-height: 1.44;
+  }
+
+  .about-timeline {
+    gap: 7px;
+  }
+
+  .about-tl-item {
+    padding: 8px 13px;
+  }
+
+  .about-interest-card {
+    padding: 9px 12px;
+  }
+
+  .about-vision-bar {
+    padding: 9px 16px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .about-viewport-grid {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto auto auto auto auto;
+    padding: 96px 22px 28px;
+    gap: 18px;
+  }
+
+  .about-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-beyond-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-vision-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-viewport-grid {
+    padding: 124px 18px 28px;
+  }
+
+  .about-page .about-glass-card,
+  .about-page .about-interest-card,
+  .about-page .about-vision-left,
+  .about-page .about-tl-item {
+    text-align: left !important;
+  }
+
+  .about-page .about-tags-row,
+  .about-page .about-identity-row,
+  .about-page .about-cta-group {
+    justify-content: flex-start !important;
+  }
+
+  .about-page .about-tl-top,
+  .about-page .about-interest-title-row {
+    justify-content: space-between !important;
+  }
+
+  .about-footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about-viewport-grid {
+    padding: 138px 14px 24px;
+  }
+
+  .about-beyond-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-cta-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-btn {
+    width: 100%;
+  }
+
+  .about-tl-top {
+    flex-direction: column;
+  }
+}
+
+/* =====================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ===================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-interest-card,
+  .about-interest-arrow,
+  .about-btn,
+  .about-tl-item {
+    transition: none;
+  }
+
+  .about-interest-card:hover,
+  .about-btn:hover {
+    transform: none;
+  }
+}

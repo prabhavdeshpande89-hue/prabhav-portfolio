@@ -1,232 +1,248 @@
+import { useMemo, useState } from "react";
 import {
-  SiPython,
-  SiC,
-  SiCplusplus,
-  SiJavascript,
-  SiHtml5,
-  SiCss3,
-  SiReact,
-  SiTensorflow,
-  SiMysql,
-  SiMongodb,
-  SiGit,
-  SiLinux,
-  SiSelenium,
-} from "react-icons/si";
-import { FaJava,FaAws } from "react-icons/fa";
+  AnimatePresence,
+  motion as Motion,
+  MotionConfig,
+  useReducedMotion,
+} from "framer-motion";
+import { FiChevronLeft, FiChevronRight, FiGrid } from "react-icons/fi";
+import SkillEcosystem3D from "./skills/SkillEcosystem3D";
+import SkillTechCard from "./skills/SkillTechCard";
+import {
+  ALL_SKILLS_FLAT,
+  SKILL_CATEGORIES,
+  TOTAL_SKILL_COUNT,
+} from "./skills/skillsData";
+import "./skills/Skills.css";
 
-export default function Skills() {
-  console.log("🔥 NEW SKILLS FILE LOADED");
-  const bubbles = [
-    { icon: <SiPython color="#4FA8FF" />, label: "Python", x: "14%", y: "32%", speed: "22s" },
-    { icon: <SiJavascript color="#FFE600" />, label: "JavaScript", x: "28%", y: "22%", speed: "26s" },
-    { icon: <SiReact color="#6FE7FF" />, label: "React", x: "18%", y: "56%", speed: "28s" },
+const CARDS_PER_PAGE = 8;
 
-    { icon: <SiCplusplus color="#4DA6FF" />, label: "C++", x: "40%", y: "38%", speed: "20s" },
-    { icon: <FaJava color="#33C6FF" />, label: "Java", x: "52%", y: "28%", speed: "24s" },
-    { icon: <SiC color="#D6DEE6" />, label: "C", x: "34%", y: "66%", speed: "27s" },
+function Skills() {
+  const [activeCategory, setActiveCategory] = useState("programming");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [hoveredSkillName, setHoveredSkillName] = useState(null);
+  const shouldReduceMotion = useReducedMotion();
 
-    { icon: <SiHtml5 color="#FF7849" />, label: "HTML", x: "58%", y: "60%", speed: "25s" },
-    { icon: <SiCss3 color="#3FA9F5" />, label: "CSS", x: "66%", y: "24%", speed: "23s" },
+  const isAll = activeCategory === "all";
 
-    { icon: <SiMysql color="#5DB2FF" />, label: "MySQL", x: "76%", y: "42%", speed: "30s" },
-    { icon: <SiMongodb color="#4AF626" />, label: "MongoDB", x: "70%", y: "68%", speed: "26s" },
+  const selectedCategoryObj = useMemo(
+    () => SKILL_CATEGORIES.find((c) => c.id === activeCategory) || null,
+    [activeCategory]
+  );
 
-    { icon: <SiTensorflow color="#FF8C1A" />, label: "TensorFlow", x: "50%", y: "64%", speed: "21s" },
-    { icon: <FaAws color="#FF9900" />, label: "AWS", x: "82%", y: "22%", speed: "28s" },
+  const activeSkillsList = useMemo(() => {
+    if (isAll) return ALL_SKILLS_FLAT;
+    if (!selectedCategoryObj) return [];
+    return selectedCategoryObj.skills.map((skill) => ({
+      ...skill,
+      categoryId: selectedCategoryObj.id,
+      categoryTitle: selectedCategoryObj.title,
+    }));
+  }, [isAll, selectedCategoryObj]);
 
-    { icon: <SiGit color="#FF5A3C" />, label: "Git", x: "62%", y: "78%", speed: "29s" },
-    { icon: <SiLinux color="#FCC624" />, label: "Linux", x: "44%", y: "80%", speed: "31s" },
-    { icon: <SiSelenium color="#43B02A" />, label: "Selenium", x: "86%", y: "54%", speed: "27s" },
-  ];
+  const totalPages = Math.max(
+    1,
+    Math.ceil(activeSkillsList.length / CARDS_PER_PAGE)
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const sliceStart = (safePage - 1) * CARDS_PER_PAGE;
+  const displayedSkills = activeSkillsList.slice(
+    sliceStart,
+    sliceStart + CARDS_PER_PAGE
+  );
+
+  const handleCategoryChange = (categoryId) => {
+    setActiveCategory(categoryId);
+    setCurrentPage(1);
+    setHoveredSkillName(null);
+  };
+
+  const ActiveIcon = isAll ? FiGrid : selectedCategoryObj?.icon || FiGrid;
+  const panelTitle = isAll
+    ? "All Skills"
+    : selectedCategoryObj?.title || "Skills";
+  const panelSubtitle = isAll
+    ? `Complete collection across all ${SKILL_CATEGORIES.length} technical domains.`
+    : selectedCategoryObj?.description || "";
 
   return (
-    <>
-      <style>{`
-        .skills-section {
-          padding: 90px 6%;
-          background: radial-gradient(circle at top, #122b33, #000);
-          color: #f2fefe;
-          min-height: 100vh;
-        }
+    <MotionConfig reducedMotion="user">
+      <main className="skills-page">
+        <div className="skills-ambient-glow" aria-hidden="true" />
 
-        .skills-title {
-          font-size: 2.6rem;
-          color: #00ffe1;
-          font-weight: 700;
-          margin-bottom: 8px;
-        }
-
-        .skills-subtitle {
-          color: #d6fefe;
-          font-size: 1rem;
-          margin-bottom: 45px;
-        }
-
-        .bubble-area {
-          position: relative;
-          height: 440px;
-          border-radius: 26px;
-          background: rgba(255, 255, 255, 0.06);
-          backdrop-filter: blur(16px);
-          overflow: hidden;
-          box-shadow: inset 0 0 60px rgba(0, 255, 225, 0.08);
-        }
-
-        .bubble {
-          position: absolute;
-          width: 120px;
-          height: 120px;
-          border-radius: 50%;
-          background: rgba(0, 255, 213, 0.18);
-          border: 2px solid rgba(0, 255, 213, 0.55);
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          font-size: 2rem;
-          box-shadow:
-            0 0 30px rgba(0, 255, 213, 0.45),
-            inset 0 0 25px rgba(0, 255, 255, 0.15);
-          animation: drift linear infinite;
-        }
-
-        .bubble span {
-          font-size: 0.8rem;
-          margin-top: 8px;
-          font-weight: 600;
-          color: #ffffff;
-        }
-
-        @keyframes drift {
-          0% { transform: translate(0, 0); }
-          25% { transform: translate(35px, -25px); }
-          50% { transform: translate(-25px, 30px); }
-          75% { transform: translate(25px, 15px); }
-          100% { transform: translate(0, 0); }
-        }
-
-        .skills-cards {
-          margin-top: 90px;
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-          gap: 30px;
-        }
-
-        .skill-card {
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(0, 255, 213, 0.25);
-          border-radius: 18px;
-          padding: 26px;
-          backdrop-filter: blur(14px);
-        }
-
-        .skill-card h3 {
-          margin-bottom: 16px;
-          font-size: 1.1rem;
-          color: #ffffff;
-        }
-
-        .skill-card ul {
-          list-style: none;
-          padding: 0;
-        }
-
-        .skill-card li {
-          margin-bottom: 10px;
-          color: #d0fefe;
-        }
-      `}</style>
-
-      <section className="skills-section">
-        <h2 className="skills-title">My Skills</h2>
-        <p className="skills-subtitle">
-          ✨ Technical expertise backed by real-world projects and hands-on experience.
-        </p>
-
-        <div className="bubble-area">
-          {bubbles.map((b, i) => (
-            <div key={i} className="bubble" style={{ left: b.x, top: b.y, animationDuration: b.speed }}>
-              {b.icon}
-              <span>{b.label}</span>
+        <div className="skills-viewport-grid">
+          {/* ==================== ROW 1: COMPACT HEADER ==================== */}
+          <header className="skills-header">
+            <div className="skills-header-left">
+              <p className="skills-eyebrow">
+                <span className="skills-eyebrow-line" aria-hidden="true" />
+                TECHNICAL EXPERTISE
+              </p>
+              <h1 className="skills-title">
+                Skills &amp;{" "}
+                <span className="skills-title-accent">Technologies.</span>
+              </h1>
             </div>
-          ))}
+
+            <p className="skills-description">
+              Learning continuously, building intelligent solutions and applying
+              technology to real-world challenges.
+            </p>
+          </header>
+
+          {/* ==================== ROW 2: SINGLE-ROW CATEGORY TABS ==================== */}
+          <div
+            className="skills-tabs"
+            role="group"
+            aria-label="Filter skills by category"
+          >
+            <button
+              type="button"
+              aria-pressed={isAll}
+              className={`skills-tab-btn ${isAll ? "is-active" : ""}`}
+              onClick={() => handleCategoryChange("all")}
+            >
+              <FiGrid className="skills-tab-icon" aria-hidden="true" />
+              <span>All Skills</span>
+              <span className="skills-tab-count">{TOTAL_SKILL_COUNT}</span>
+            </button>
+
+            {SKILL_CATEGORIES.map((category) => {
+              const Icon = category.icon;
+              const isActive = activeCategory === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  className={`skills-tab-btn ${isActive ? "is-active" : ""}`}
+                  onClick={() => handleCategoryChange(category.id)}
+                >
+                  <Icon className="skills-tab-icon" aria-hidden="true" />
+                  <span>{category.shortTitle}</span>
+                  <span className="skills-tab-count">
+                    {category.skills.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* ==================== ROW 3: EQUAL-HEIGHT TWO-PANEL MAIN ==================== */}
+          <div className="skills-panels">
+            <SkillEcosystem3D
+              activeCategory={activeCategory}
+              activeSkillName={hoveredSkillName}
+              onSelectCategory={handleCategoryChange}
+              onHoverSkill={setHoveredSkillName}
+            />
+
+            <section
+              className="skills-showcase-panel"
+              aria-label={panelTitle}
+            >
+              <div className="skills-panel-head">
+                <div className="skills-panel-title-wrap">
+                  <span className="skills-panel-cat-icon" aria-hidden="true">
+                    <ActiveIcon />
+                  </span>
+                  <div className="skills-panel-heading-text">
+                    <h2 className="skills-panel-title">{panelTitle}</h2>
+                    <p className="skills-panel-sub">{panelSubtitle}</p>
+                  </div>
+                </div>
+                <span className="skills-panel-badge">
+                  {activeSkillsList.length}{" "}
+                  {activeSkillsList.length === 1 ? "skill" : "skills"}
+                </span>
+              </div>
+
+              <div className="skills-panel-body">
+                <AnimatePresence mode="wait">
+                  <Motion.div
+                    key={`${activeCategory}-p${safePage}`}
+                    className="skills-tech-grid"
+                    initial={
+                      shouldReduceMotion ? false : { opacity: 0, y: 8 }
+                    }
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={shouldReduceMotion ? undefined : { opacity: 0, y: -6 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {displayedSkills.map((skill, idx) => (
+                      <SkillTechCard
+                        key={`${skill.categoryId}-${skill.name}`}
+                        skill={skill}
+                        index={idx}
+                        onClick={() =>
+                          isAll
+                            ? handleCategoryChange(skill.categoryId)
+                            : setHoveredSkillName(skill.name)
+                        }
+                      />
+                    ))}
+                  </Motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Permanently Visible Footer / Pagination Bar inside Right Panel */}
+              <nav
+                className="skills-pagination"
+                aria-label="Skills pagination"
+              >
+                <span className="skills-page-summary">
+                  Showing{" "}
+                  <strong>
+                    {sliceStart + 1}–{sliceStart + displayedSkills.length}
+                  </strong>{" "}
+                  of <strong>{activeSkillsList.length}</strong>
+                </span>
+
+                <div className="skills-page-controls">
+                  <button
+                    type="button"
+                    className="skills-page-btn"
+                    disabled={safePage === 1}
+                    onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
+                    aria-label="Previous skills page"
+                  >
+                    <FiChevronLeft aria-hidden="true" />
+                    <span>Prev</span>
+                  </button>
+
+                  <span className="skills-page-indicator">
+                    Page <strong>{safePage}</strong> / {totalPages}
+                  </span>
+
+                  <button
+                    type="button"
+                    className="skills-page-btn"
+                    disabled={safePage === totalPages}
+                    onClick={() =>
+                      setCurrentPage(Math.min(totalPages, safePage + 1))
+                    }
+                    aria-label="Next skills page"
+                  >
+                    <span>Next</span>
+                    <FiChevronRight aria-hidden="true" />
+                  </button>
+                </div>
+              </nav>
+            </section>
+          </div>
+
+          {/* ==================== ROW 4: COMPACT FOOTER ==================== */}
+          <footer className="skills-footer">
+            <span>
+              <strong>{TOTAL_SKILL_COUNT} skills</strong> across{" "}
+              <strong>{SKILL_CATEGORIES.length}</strong> domains
+            </span>
+            <span>© {new Date().getFullYear()} Prabhav Deshpande</span>
+          </footer>
         </div>
-
-        <div className="skills-cards">
-          <div className="skill-card">
-            <h3>Programming & Development</h3>
-            <ul>
-              <li>Python</li>
-              <li>JavaScript</li>
-              <li>C / C++</li>
-              <li>Java</li>
-              <li>HTML & CSS</li>
-              <li>React</li>
-              <li>Node.js</li>
-            </ul>
-          </div>
-
-          <div className="skill-card">
-            <h3>Cloud & Backend</h3>
-            <ul>
-              <li>AWS (Basics)</li>
-              <li>Cloud Deployment</li>
-              <li>RBAC Implementation</li>
-              <li>Backend APIs</li>
-            </ul>
-          </div>
-
-          <div className="skill-card">
-            <h3>Data Analysis & Visualization</h3>
-            <ul>
-              <li>Data Analysis</li>
-              <li>Statistical Analysis</li>
-              <li>SQL</li>
-              <li>Microsoft Excel</li>
-              <li>Power BI</li>
-            </ul>
-          </div>
-
-          <div className="skill-card">
-            <h3>Machine Learning & CV</h3>
-            <ul>
-              <li>YOLOv8</li>
-              <li>Object Detection</li>
-              <li>Computer Vision</li>
-              <li>TensorFlow</li>
-            </ul>
-          </div>
-
-          <div className="skill-card">
-            <h3>Testing & Automation</h3>
-            <ul>
-              <li>Selenium</li>
-              <li>Automated Web Testing</li>
-            </ul>
-          </div>
-
-          <div className="skill-card">
-            <h3>Tools & Platforms</h3>
-            <ul>
-              <li>Git & GitHub</li>
-              <li>Linux</li>
-              <li>MS Office</li>
-              <li>Canva</li>
-            </ul>
-          </div>
-
-          <div className="skill-card">
-            <h3>Professional Skills</h3>
-            <ul>
-              <li>Problem Solving</li>
-              <li>Fast Learner</li>
-              <li>Real-world Project Experience</li>
-              <li>Frontend–Backend Integration</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </>
+      </main>
+    </MotionConfig>
   );
 }
+
+export default Skills;

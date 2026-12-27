@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>New Portfolio Enquiry — Preview Template</title>
+</head>
+<body style="margin:0;padding:0;background-color:#020617;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#e5e7eb;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#020617;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;background-color:#0b1222;border:1px solid #1e293b;border-radius:16px;overflow:hidden;">
+          <!-- Header -->
+          <tr>
+            <td style="padding:24px 28px;background:linear-gradient(135deg,#022c22 0%,#0f172a 100%);border-bottom:1px solid #1e293b;">
+              <p style="margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#22d3ee;">Prabhav Deshpande Portfolio</p>
+              <h1 style="margin:0;font-size:22px;font-weight:800;color:#f8fafc;letter-spacing:-0.3px;">New Contact Enquiry</h1>
+              <p style="margin:8px 0 0;">
+                <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(34,211,238,0.14);border:1px solid rgba(34,211,238,0.35);color:#22d3ee;font-size:11px;font-weight:700;letter-spacing:0.4px;">STATUS: NEW</span>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Details Table -->
+          <tr>
+            <td style="padding:24px 28px 12px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;font-size:14px;">
+                <tr>
+                  <td style="padding:9px 0;width:130px;color:#94a3b8;font-weight:600;vertical-align:top;border-bottom:1px solid #1e293b;">Full Name</td>
+                  <td style="padding:9px 0;color:#f8fafc;font-weight:600;border-bottom:1px solid #1e293b;">{{FULL_NAME}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:9px 0;color:#94a3b8;font-weight:600;vertical-align:top;border-bottom:1px solid #1e293b;">Email Address</td>
+                  <td style="padding:9px 0;border-bottom:1px solid #1e293b;"><a href="mailto:{{EMAIL}}" style="color:#38bdf8;text-decoration:none;">{{EMAIL}}</a></td>
+                </tr>
+                <tr>
+                  <td style="padding:9px 0;color:#94a3b8;font-weight:600;vertical-align:top;border-bottom:1px solid #1e293b;">Phone Number</td>
+                  <td style="padding:9px 0;color:#e2e8f0;border-bottom:1px solid #1e293b;">{{PHONE_OR_NOT_PROVIDED}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:9px 0;color:#94a3b8;font-weight:600;vertical-align:top;border-bottom:1px solid #1e293b;">Subject</td>
+                  <td style="padding:9px 0;color:#f8fafc;font-weight:600;border-bottom:1px solid #1e293b;">{{SUBJECT}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:9px 0;color:#94a3b8;font-weight:600;vertical-align:top;">Submitted At</td>
+                  <td style="padding:9px 0;color:#cbd5e1;">{{TIMESTAMP}} (Asia/Kolkata)</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message Block -->
+          <tr>
+            <td style="padding:10px 28px 20px;">
+              <p style="margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#22d3ee;">Message</p>
+              <div style="padding:16px;border-radius:12px;background-color:#020617;border:1px solid #1e293b;color:#e2e8f0;font-size:14px;line-height:1.6;">
+                {{MESSAGE_HTML_ESCAPED}}
+              </div>
+            </td>
+          </tr>
+
+          <!-- Quick Action Buttons -->
+          <tr>
+            <td style="padding:0 28px 24px;">
+              <a href="mailto:{{EMAIL}}?subject=Re%3A%20{{SUBJECT_URL_ENCODED}}" style="display:inline-block;padding:10px 20px;border-radius:8px;background:linear-gradient(120deg,#22d3ee,#3b82f6);color:#020617;text-decoration:none;font-size:13px;font-weight:700;">Reply via Email</a>
+              <a href="https://wa.me/{{PHONE_DIGITS}}" style="display:inline-block;margin-left:10px;padding:10px 18px;border-radius:8px;background:#0f172a;border:1px solid #22d3ee;color:#22d3ee;text-decoration:none;font-size:13px;font-weight:600;">Chat on WhatsApp</a>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:14px 28px;background-color:#060c18;border-top:1px solid #1e293b;font-size:11px;color:#64748b;">
+              Tip: Hitting Reply in Gmail responds directly to <strong>{{EMAIL}}</strong>.<br>
+              Reference ID: <span style="color:#94a3b8;">{{SUBMISSION_ID}}</span>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

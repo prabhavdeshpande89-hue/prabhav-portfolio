@@ -1,576 +1,286 @@
-import { motion } from "framer-motion";
-import { FaGithub } from "react-icons/fa";
-import { FiExternalLink } from "react-icons/fi";
-import projectImage1 from "../assets/P_1.png";
-import projectImage2 from "../assets/P_2.jpg";
-import projectImage3 from "../assets/P_3.png";
-import projectImage4 from "../assets/P_4.png";
-import projectImage5 from "../assets/P_5.png";
-import projectImage6 from "../assets/P_6.png";
-import projectImage7 from "../assets/P_7.png";
-import projectImage8 from "../assets/P_8.png";
-import projectImage9 from "../assets/P_9.png";
-import projectImage10 from "../assets/P_10.png";
-import projectImage11 from "../assets/P_11.png";
+import { useEffect, useMemo, useState } from "react";
+import { MotionConfig } from "framer-motion";
+import {
+  FiChevronLeft,
+  FiChevronRight,
+  FiSearch,
+  FiX,
+} from "react-icons/fi";
+import ProjectCard from "./projects/ProjectCard";
+import ProjectModal from "./projects/ProjectModal";
+import { PROJECT_CATEGORIES, PROJECTS } from "./projects/projectsData";
+import "./projects/Projects.css";
 
-function Projects() {
-  return (
-    <section style={wrapper}>
-      {/* ADDED: background glow */}
-      <div style={bgGlow}></div>
-
-      <h2 style={title}>🚀 Projects</h2>
-      <p style={subtitle}>
-        A collection of my major works — blending development, problem-solving,
-        and real-world applications.
-      </p>
-
-      <div style={grid}>
-
-        {/* PROJECT 1 */}
-        <motion.div
-          whileHover={{ y: -10, boxShadow: hoverGlow }}
-          style={card}
-        >
-          <div style={imageWrapper}>
-            <img src={projectImage1} alt="" style={image} />
-          </div>
-          <h3 style={projectTitle}>Airline and Destination Data Analysis (Excel)</h3>
-          <p style={desc}>
-            Data-driven analysis of airline and destination performance,
-            focusing on trends, growth metrics, and actionable insights.
-          </p>
-          <div style={techRow}>
-            <span style={tech}>Microsoft Excel</span>
-            <span style={tech}>Statistical Analysis</span>
-            <span style={tech}>Data Visualization</span>
-            <span style={tech}>EDA</span>
-          </div>
-          <div style={btnRow}>
-            <a href="https://github.com/prabhavdeshpande89-hue/airline-destination-data-analysis" target="_blank" rel="noopener noreferrer" style={codeBtn}>
-              <FaGithub size={16} style={{ marginRight: 8 }} /> Code
-            </a>
-            <span style={{ ...liveBtn, opacity: 0.5, cursor: "not-allowed" }}>
-              <FiExternalLink size={16} style={{ marginRight: 8 }} /> Live
-            </span>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 2 */}
-        <motion.div whileHover={{ y: -10, boxShadow: hoverGlow }} style={card}>
-          <div style={imageWrapper}>
-            <img src={projectImage2} alt="" style={image} />
-          </div>
-          <h3 style={projectTitle}>Temple and Monument Detection Using YOLOv8</h3>
-          <p style={desc}>
-            Real-time object detection system using YOLOv8 for intelligent
-            tourism and cultural heritage applications.
-          </p>
-          <div style={techRow}>
-            <span style={tech}>Python</span>
-            <span style={tech}>YOLOv8</span>
-            <span style={tech}>OpenCV</span>
-            <span style={tech}>Deep Learning</span>
-            <span style={tech}>ML Models</span>
-          </div>
-          <div style={btnRow}>
-            <a href="https://github.com/prabhavdeshpande89-hue/Temple-and-Monument-Detection-Using-YOLOv8" target="_blank" rel="noopener noreferrer" style={codeBtn}>
-              <FaGithub size={16} style={{ marginRight: 8 }} /> Code
-            </a>
-            <span style={{ ...liveBtn, opacity: 0.5, cursor: "not-allowed" }}>
-              <FiExternalLink size={16} style={{ marginRight: 8 }} /> Live
-            </span>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 3 */}
-        <motion.div whileHover={{ y: -10, boxShadow: hoverGlow }} style={card}>
-          <div style={imageWrapper}>
-            <img src={projectImage3} alt="" style={image} />
-          </div>
-          <h3 style={projectTitle}>Impact of Landscape Dynamics on Land Surface Temperature</h3>
-          <p style={desc}>
-            Satellite-based LST analysis using GIS and remote sensing to
-            identify urban heat islands and climate-driven changes.
-          </p>
-          <div style={techRow}>
-            <span style={tech}>MODIS & Landsat-8</span>
-            <span style={tech}>GEE</span>
-            <span style={tech}>QGIS</span>
-            <span style={tech}>Python</span>
-            <span style={tech}>Excel</span>
-          </div>
-          <div style={btnRow}>
-            <a href="https://github.com/prabhavdeshpande89-hue/Impact-of-Landscape-Dynamics-on-Land-Surface-Temperature" target="_blank" rel="noopener noreferrer" style={codeBtn}>
-              <FaGithub size={16} style={{ marginRight: 8 }} /> Code
-            </a>
-            <span style={{ ...liveBtn, opacity: 0.5, cursor: "not-allowed" }}>
-              <FiExternalLink size={16} style={{ marginRight: 8 }} /> Live
-            </span>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 4 */}
-        <motion.div whileHover={{ y: -10, boxShadow: hoverGlow }} style={card}>
-          <div style={imageWrapper}>
-            <img src={projectImage4} alt="" style={image} />
-          </div>
-          <h3 style={projectTitle}>Telecom Churn Analysis</h3>
-          <p style={desc}>
-            Exploratory data analysis to identify churn patterns and business
-            insights using Python.
-          </p>
-          <div style={techRow}>
-            <span style={tech}>Python</span>
-            <span style={tech}>Pandas</span>
-            <span style={tech}>NumPy</span>
-            <span style={tech}>Matplotlib</span>
-            <span style={tech}>Seaborn</span>
-          </div>
-          <div style={btnRow}>
-            <a href="https://github.com/prabhavdeshpande89-hue/Telecom-Churn-Analysis" target="_blank" rel="noopener noreferrer" style={codeBtn}>
-              <FaGithub size={16} style={{ marginRight: 8 }} /> Code
-            </a>
-            <span style={{ ...liveBtn, opacity: 0.5, cursor: "not-allowed" }}>
-              <FiExternalLink size={16} style={{ marginRight: 8 }} /> Live
-            </span>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 5 */}
-        <motion.div whileHover={{ y: -10, boxShadow: hoverGlow }} style={card}>
-          <div style={imageWrapper}>
-            <img src={projectImage5} alt="" style={image} />
-          </div>
-          <h3 style={projectTitle}>Cloud Based RBAC System</h3>
-          <p style={desc}>
-            Cloud-deployed RBAC system with JWT authentication and secure
-            access control.
-          </p>
-          <div style={techRow}>
-            <span style={tech}>Node.js</span>
-            <span style={tech}>Express</span>
-            <span style={tech}>PostgreSQL</span>
-            <span style={tech}>AWS RDS</span>
-            <span style={tech}>JWT</span>
-          </div>
-          <div style={btnRow}>
-            <a href="https://github.com/prabhavdeshpande89-hue/cloud-rbac" target="_blank" rel="noopener noreferrer" style={codeBtn}>
-              <FaGithub size={16} style={{ marginRight: 8 }} /> Code
-            </a>
-            <a href="https://cloud-rbac.vercel.app/" style={liveBtn}>
-              <FiExternalLink size={16} style={{ marginRight: 8 }} /> Live
-            </a>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 6 */}
-        <motion.div whileHover={{ y: -10, boxShadow: hoverGlow }} style={card}>
-          <div style={imageWrapper}>
-            <img src={projectImage6} alt="" style={image} />
-          </div>
-          <h3 style={projectTitle}>Real-Time Weather Analytics (Bangalore)</h3>
-          <p style={desc}>
-            Streaming pipeline using Kafka, PostgreSQL, and Superset for
-            real-time weather analytics.
-          </p>
-          <div style={techRow}>
-            <span style={tech}>Python</span>
-            <span style={tech}>Kafka</span>
-            <span style={tech}>PostgreSQL</span>
-            <span style={tech}>Superset</span>
-            <span style={tech}>OpenWeather API</span>
-          </div>
-          <div style={btnRow}>
-            <a href="https://github.com/prabhavdeshpande89-hue/Real-time-weather-analytics-Banglore-" target="_blank" rel="noopener noreferrer" style={codeBtn}>
-              <FaGithub size={16} style={{ marginRight: 8 }} /> Code
-            </a>
-            <span style={{ ...liveBtn, opacity: 0.5, cursor: "not-allowed" }}>
-              <FiExternalLink size={16} style={{ marginRight: 8 }} /> Live
-            </span>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 7 */}
-        <motion.div whileHover={{ y: -10, boxShadow: hoverGlow }} style={card}>
-          <div style={imageWrapper}>
-            <img src={projectImage7} alt="" style={image} />
-          </div>
-          <h3 style={projectTitle}>Automated Web Testing using Selenium</h3>
-          <p style={desc}>
-            Selenium automation framework using Page Object Model (POM) to
-            reduce manual testing effort.
-          </p>
-          <div style={techRow}>
-            <span style={tech}>Python</span>
-            <span style={tech}>Selenium</span>
-            <span style={tech}>POM</span>
-            <span style={tech}>ChromeDriver</span>
-            <span style={tech}>PyCharm</span>
-          </div>
-          <div style={btnRow}>
-            <a href="https://github.com/prabhavdeshpande89-hue/Selenium-Automation-Testing" target="_blank" rel="noopener noreferrer" style={codeBtn}>
-              <FaGithub size={16} style={{ marginRight: 8 }} /> Code
-            </a>
-            <span style={{ ...liveBtn, opacity: 0.5, cursor: "not-allowed" }}>
-              <FiExternalLink size={16} style={{ marginRight: 8 }} /> Live
-            </span>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 8 */}
-        <motion.div
-          whileHover={{ y: -10, boxShadow: hoverGlow }}
-          style={card}
-        >
-          <div style={imageWrapper}>
-            <img
-              src={projectImage8}
-              alt="Personal Portfolio Website Preview"
-              style={image}
-            />
-          </div>
-
-          <h3 style={projectTitle}>
-            Personal Portfolio Website
-          </h3>
-
-          <p style={desc}>
-            Modern, fully responsive portfolio website built with React.js and
-            Framer Motion, featuring smooth animations, reusable components,
-            and optimized GitHub Pages deployment. Designed with clean UI/UX
-            for seamless desktop and mobile experience.
-          </p>
-
-          <div style={techRow}>
-            <span style={tech}>React.js</span>
-            <span style={tech}>JavaScript</span>
-            <span style={tech}>Framer Motion</span>
-            <span style={tech}>CSS</span>
-            <span style={tech}>GitHub Pages</span>
-          </div>
-
-          <div style={btnRow}>
-            <a
-              href="https://github.com/prabhavdeshpande89-hue/prabhav-portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={codeBtn}
-            >
-              <FaGithub size={16} style={{ marginRight: 8 }} />
-              Code
-            </a>
-
-            <a
-              href="https://prabhavdeshpande89-hue.github.io/prabhav-portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={liveBtn}
-            >
-              <FiExternalLink size={16} style={{ marginRight: 8 }} />
-              Live
-            </a>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 9 */}
-        <motion.div
-          whileHover={{ y: -10, boxShadow: hoverGlow }}
-          style={card}
-        >
-          <div style={imageWrapper}>
-            <img
-              src={projectImage9}
-              alt="Universal File to PDF Converter Preview"
-              style={image}
-            />
-          </div>
-
-          <h3 style={projectTitle}>
-            Universal File to PDF Converter
-          </h3>
-
-          <p style={desc}>
-            Full-stack web application that converts Office documents into PDF
-            instantly in the browser. Built with React frontend and Node.js backend,
-            using LibreOffice for server-side document conversion and deployed on
-            Vercel and Render.
-          </p>
-
-          <div style={techRow}>
-            <span style={tech}>React.js</span>
-            <span style={tech}>Node.js</span>
-            <span style={tech}>Express.js</span>
-            <span style={tech}>LibreOffice</span>
-            <span style={tech}>Vercel</span>
-            <span style={tech}>Render</span>
-          </div>
-
-          <div style={btnRow}>
-            <a
-              href="https://github.com/prabhavdeshpande89-hue/pdf-converter"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={codeBtn}
-            >
-              <FaGithub size={16} style={{ marginRight: 8 }} />
-              Code
-            </a>
-
-            <a
-              href="https://pdf-converter-rho.vercel.app"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={liveBtn}
-            >
-              <FiExternalLink size={16} style={{ marginRight: 8 }} />
-              Live
-            </a>
-          </div>
-        </motion.div>
-
-        {/* PROJECT 10 */}
-        <motion.div
-          whileHover={{ y: -10, boxShadow: hoverGlow }}
-          style={card}
-        >
-          <div style={imageWrapper}>
-            <img
-              src={projectImage10}
-              alt="VideoNote AI Project Preview"
-              style={image}
-            />
-          </div>
-
-          <h3 style={projectTitle}>
-            VideoNote AI
-          </h3>
-
-          <p style={desc}>
-            AI-powered web application that converts YouTube videos into
-            transcripts and structured notes, making long-form video content
-            easier to understand and review.
-          </p>
-
-          <div style={techRow}>
-            <span style={tech}>FastAPI</span>
-            <span style={tech}>OpenAI Whisper</span>
-            <span style={tech}>OpenRouter</span>
-            <span style={tech}>yt-dlp</span>
-            <span style={tech}>FFmpeg</span>
-          </div>
-
-          <div style={btnRow}>
-            <a
-              href="https://github.com/prabhavdeshpande89-hue/AI-Video-Notes-Extractor"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={codeBtn}
-            >
-              <FaGithub size={16} style={{ marginRight: 8 }} />
-              Code
-            </a>
-
-            <a
-              href="https://ai-video-notes-extractor.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={liveBtn}
-            >
-              <FiExternalLink size={16} style={{ marginRight: 8 }} />
-              Live
-            </a>
-          </div>
-        </motion.div>
-
-
-{/* PROJECT 11 - SKILLORA AI */}
-<motion.div
-  whileHover={{ y: -10, boxShadow: hoverGlow }}
-  style={card}
->
-  <div style={imageWrapper}>
-    <img
-      src={projectImage11}
-      alt="Skillora AI Learning Marketplace"
-      style={image}
-      loading="lazy"
-    />
-  </div>
-
-  <h3 style={projectTitle}>
-    Skillora – AI Learning Marketplace
-  </h3>
-
-  <p style={desc}>
-    AI-powered learning marketplace that helps users discover
-    educational resources, receive intelligent learning assistance
-    through Google Gemini AI, and purchase learning content seamlessly
-    using PayPal.
-  </p>
-
-  <div style={techRow}>
-    <span style={tech}>FastAPI</span>
-    <span style={tech}>MongoDB Atlas</span>
-    <span style={tech}>Google Gemini AI</span>
-    <span style={tech}>PayPal</span>
-    <span style={tech}>TypeScript</span>
-  </div>
-
-  <div style={btnRow}>
-    <a
-      href="https://github.com/prabhavdeshpande89-hue/skillora-ai-learning-marketplace"
-      target="_blank"
-      rel="noopener noreferrer"
-      style={codeBtn}
-    >
-      <FaGithub size={16} style={{ marginRight: 8 }} />
-      Code
-    </a>
-
-    <a
-      href="https://skillora-ai-ten.vercel.app/"
-      target="_blank"
-      rel="noopener noreferrer"
-      style={liveBtn}
-    >
-      <FiExternalLink size={16} style={{ marginRight: 8 }} />
-      Live
-    </a>
-  </div>
-</motion.div>
-
-
-
-      </div>
-    </section>
-  );
+function getCardsPerPage(width, height) {
+  if (width >= 1024 && height >= 1200) return 6;
+  if (width >= 1024) return 3;
+  if (width >= 640) return 4;
+  return 3;
 }
 
-/* ================= STYLES ================= */
+function useCardsPerPage() {
+  const [cardsPerPage, setCardsPerPage] = useState(() =>
+    typeof window !== "undefined"
+      ? getCardsPerPage(window.innerWidth, window.innerHeight)
+      : 3
+  );
 
-const hoverGlow = "0 0 60px rgba(34,211,238,0.35)";
+  useEffect(() => {
+    const handleResize = () => {
+      setCardsPerPage(getCardsPerPage(window.innerWidth, window.innerHeight));
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
-const wrapper = {
-  padding: "100px 10%",
-  color: "#e5e7eb",
-  position: "relative",
-  overflow: "visible",
-};
+  return cardsPerPage;
+}
 
-const bgGlow = {
-  position: "absolute",
-  inset: 0,
-  background:
-    "radial-gradient(circle at top, rgba(34,211,238,0.15), transparent 45%)",
-  zIndex: -1,
-};
+function Projects() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("All Projects");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [selectedProject, setSelectedProject] = useState(null);
 
-const grid = {
-  display: "grid",
-  gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-  gap: "30px",
-};
+  const cardsPerPage = useCardsPerPage();
 
-const card = {
-  background: "rgba(2,6,23,0.75)",
-  backdropFilter: "blur(14px)",
-  WebkitBackdropFilter: "blur(14px)",
-  borderRadius: "18px",
-  padding: "18px",
-  border: "1px solid rgba(34,211,238,0.25)",
-  boxShadow: "0 0 30px rgba(34,211,238,0.15)",
-  transition: "all 0.4s ease",
-};
+  const categoryCounts = useMemo(() => {
+    const counts = { "All Projects": PROJECTS.length };
+    for (const category of PROJECT_CATEGORIES) {
+      if (category === "All Projects") continue;
+      counts[category] = PROJECTS.filter((project) =>
+        project.categories.includes(category)
+      ).length;
+    }
+    return counts;
+  }, []);
 
-const imageWrapper = {
-  width: "100%",
-  height: "220px",
-  borderRadius: "14px",
-  overflow: "hidden",
-  marginBottom: "16px",
-  background: "rgba(15,23,42,0.6)",
-  border: "1px solid rgba(34,211,238,0.15)",
-};
+  const filteredProjects = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
 
-const image = {
-  width: "100%",
-  height: "100%",
-  objectFit: "cover",
-};
+    return PROJECTS.filter((project) => {
+      const matchesCategory =
+        activeCategory === "All Projects" ||
+        project.categories.includes(activeCategory);
 
-const projectTitle = {
-  fontSize: "18px",
-  fontWeight: 800,
-  marginBottom: "8px",
-};
+      if (!matchesCategory) return false;
+      if (!query) return true;
 
-const desc = {
-  fontSize: "14px",
-  fontWeight: 600,
-  color: "#94a3b8",
-  marginBottom: "14px",
-};
+      const haystack = [
+        project.title,
+        project.description,
+        ...project.categories,
+        ...project.technologies,
+      ]
+        .join(" ")
+        .toLowerCase();
 
-const techRow = {
-  display: "flex",
-  gap: "8px",
-  flexWrap: "wrap",
-  marginBottom: "16px",
-};
+      return haystack.includes(query);
+    });
+  }, [activeCategory, searchQuery]);
 
-const tech = {
-  fontSize: "12px",
-  padding: "4px 10px",
-  borderRadius: "14px",
-  background: "rgba(34,211,238,0.08)",
-  border: "1px solid rgba(34,211,238,0.35)",
-  color: "#22d3ee",
-  fontWeight: 700,
-  backdropFilter: "blur(6px)",
-};
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProjects.length / cardsPerPage)
+  );
+  const safePage = Math.min(currentPage, totalPages);
 
-const btnRow = {
-  display: "flex",
-  gap: "12px",
-};
+  const startIndex = (safePage - 1) * cardsPerPage;
+  const paginatedProjects = filteredProjects.slice(
+    startIndex,
+    startIndex + cardsPerPage
+  );
+  const showingFrom = filteredProjects.length === 0 ? 0 : startIndex + 1;
+  const showingTo = startIndex + paginatedProjects.length;
 
-const codeBtn = {
-  flex: 1,
-  textAlign: "center",
-  padding: "8px",
-  borderRadius: "10px",
-  background: "rgba(2,6,23,0.6)",
-  border: "1px solid rgba(34,211,238,0.45)",
-  color: "#22d3ee",
-  fontWeight: 700,
-  textDecoration: "none",
-  backdropFilter: "blur(8px)",
-};
+  const handleCategoryChange = (category) => {
+    setActiveCategory(category);
+    setCurrentPage(1);
+  };
 
-const liveBtn = {
-  flex: 1,
-  textAlign: "center",
-  padding: "8px",
-  borderRadius: "10px",
-  background: "linear-gradient(135deg, #22d3ee, #38bdf8)",
-  color: "#020617",
-  fontWeight: 800,
-  textDecoration: "none",
-  boxShadow: "0 0 18px rgba(34,211,238,0.6)",
-};
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setCurrentPage(1);
+  };
 
-const title = {
-  fontSize: "30px",
-  fontWeight: 800,
-  marginBottom: "10px",
-};
+  const handleResetFilters = () => {
+    setSearchQuery("");
+    setActiveCategory("All Projects");
+    setCurrentPage(1);
+  };
 
-const subtitle = {
-  fontSize: "15px",
-  fontWeight: 600,
-  color: "#94a3b8",
-  marginBottom: "40px",
-};
+  const pageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <main className="projects-page">
+        <div className="projects-ambient-glow" aria-hidden="true" />
+
+        <div className="projects-container">
+          {/* ==================== HEADER & SEARCH ==================== */}
+          <header className="projects-header-row">
+            <div className="projects-header-text">
+              <h1 className="projects-title">Projects</h1>
+              <p className="projects-subtitle">
+                Exploring ideas. Engineering solutions. Building real-world
+                applications.
+              </p>
+            </div>
+
+            <div className="projects-search-wrap">
+              <FiSearch className="projects-search-icon" aria-hidden="true" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={handleSearchChange}
+                placeholder="Search projects or technologies..."
+                aria-label="Search projects"
+                className="projects-search-input"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="projects-search-clear"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setCurrentPage(1);
+                  }}
+                  aria-label="Clear search"
+                >
+                  <FiX aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </header>
+
+          {/* ==================== CATEGORY FILTERS ==================== */}
+          <div
+            className="projects-filters"
+            role="group"
+            aria-label="Filter projects by category"
+          >
+            {PROJECT_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  aria-pressed={isActive}
+                  className={`projects-filter-btn ${isActive ? "is-active" : ""}`}
+                  onClick={() => handleCategoryChange(category)}
+                >
+                  <span>{category}</span>
+                  <span className="projects-filter-count">
+                    {categoryCounts[category]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* ==================== PROJECT GRID ==================== */}
+          <div className="projects-grid-area">
+            {paginatedProjects.length > 0 ? (
+              <div
+                className="projects-grid"
+                key={`${activeCategory}-${safePage}-${cardsPerPage}`}
+              >
+                {paginatedProjects.map((project, index) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                    onViewDetails={setSelectedProject}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="projects-empty" role="status">
+                <p className="projects-empty-title">No matching projects</p>
+                <p className="projects-empty-text">
+                  Try clearing your search term or selecting a different
+                  category.
+                </p>
+                <button
+                  type="button"
+                  className="projects-reset-btn"
+                  onClick={handleResetFilters}
+                >
+                  Reset filters
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* ==================== PAGINATION BAR ==================== */}
+          {filteredProjects.length > 0 && (
+            <nav
+              className="projects-pagination-bar"
+              aria-label="Projects pagination"
+            >
+              <span className="projects-count-info">
+                Showing{" "}
+                <strong>
+                  {showingFrom}–{showingTo}
+                </strong>{" "}
+                of <strong>{filteredProjects.length}</strong>{" "}
+                {filteredProjects.length === 1 ? "project" : "projects"}
+              </span>
+
+              {totalPages > 1 && (
+                <div className="projects-page-controls">
+                  <button
+                    type="button"
+                    className="projects-page-btn"
+                    onClick={() => setCurrentPage(Math.max(1, safePage - 1))}
+                    disabled={safePage === 1}
+                    aria-label="Previous page"
+                  >
+                    <FiChevronLeft aria-hidden="true" />
+                    <span>Prev</span>
+                  </button>
+
+                  {pageNumbers.map((pageNum) => (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      className={`projects-page-btn ${
+                        pageNum === safePage ? "is-current" : ""
+                      }`}
+                      onClick={() => setCurrentPage(pageNum)}
+                      aria-label={`Page ${pageNum}`}
+                      aria-current={pageNum === safePage ? "page" : undefined}
+                    >
+                      {pageNum}
+                    </button>
+                  ))}
+
+                  <button
+                    type="button"
+                    className="projects-page-btn"
+                    onClick={() =>
+                      setCurrentPage(Math.min(totalPages, safePage + 1))
+                    }
+                    disabled={safePage === totalPages}
+                    aria-label="Next page"
+                  >
+                    <span>Next</span>
+                    <FiChevronRight aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+            </nav>
+          )}
+        </div>
+
+        {/* ==================== DETAILS MODAL ==================== */}
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      </main>
+    </MotionConfig>
+  );
+}
 
 export default Projects;

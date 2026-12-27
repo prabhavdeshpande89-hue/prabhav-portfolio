@@ -1,219 +1,255 @@
-
-import React from "react";
+import { Link } from "react-router-dom";
+import { motion as Motion, MotionConfig, useReducedMotion } from "framer-motion";
+import {
+  FiArrowRight,
+  FiCompass,
+  FiMail,
+  FiMap,
+  FiUser,
+} from "react-icons/fi";
+import {
+  BEYOND_CODE_CARDS,
+  INTEREST_TAGS,
+  JOURNEY_ITEMS,
+  STORY_PARAGRAPHS,
+  VISION_TEXT,
+} from "./about/aboutData";
+import "./about/AboutMe.css";
 
 function AboutMe() {
-  const styles = {
-    wrapper: {
-      backgroundColor: "#0b0f14",
-      minHeight: "100vh",
-      paddingBottom: "60px",
-    },
-    section: {
-      padding: "60px 40px",
-      maxWidth: "1000px",
-      margin: "0 auto",
-      fontFamily: "Poppins, sans-serif",
-    },
-    title: {
-      color: "#00bfff",
-      fontSize: "28px",
-      marginBottom: "25px",
-      fontWeight: "600",
-    },
-    card: {
-      background:
-        "linear-gradient(145deg, rgba(20,20,20,0.95), rgba(12,12,12,0.95))",
-      padding: "32px",
-      borderRadius: "20px",
-      boxShadow: "0 0 35px rgba(0,191,255,0.08)",
-      marginBottom: "50px",
-    },
-    text: {
-      color: "#d1d5db",
-      lineHeight: "1.8",
-      fontSize: "16px",
-      marginBottom: "18px",
-    },
-    highlight: {
-      color: "#ffffff",
-      fontWeight: "600",
-    },
-    accent: {
-      color: "#00bfff",
-      fontWeight: "600",
-    },
-    sectionSpacing: {
-      marginTop: "60px",
-    },
-    eduCard: {
-      background: "linear-gradient(145deg, #0f1b2d, #0c1625)",
-      padding: "30px",
-      borderRadius: "20px",
-      border: "1px solid rgba(0,191,255,0.15)",
-      boxShadow: "0 0 30px rgba(0,191,255,0.08)",
-      marginBottom: "25px",
-    },
-    eduTitle: {
-      color: "#00bfff",
-      marginBottom: "10px",
-      fontSize: "19px",
-      display: "flex",
-      alignItems: "center",
-      gap: "8px",
-      fontWeight: "600",
-    },
-    school: {
-      fontWeight: "500",
-      color: "#ffffff",
-      marginBottom: "6px",
-    },
-    status: {
-      display: "inline-block",
-      color: "#22d3ee",
-      background: "rgba(34,211,238,0.08)",
-      border: "1px solid rgba(34,211,238,0.25)",
-      padding: "5px 12px",
-      borderRadius: "20px",
-      fontSize: "13px",
-      marginTop: "8px",
-      fontWeight: "600",
-    },
-    footer: {
-      textAlign: "center",
-      marginTop: "80px",
-      color: "#9ca3af",
-      fontSize: "14px",
-    },
-  };
+  const shouldReduceMotion = useReducedMotion();
+
+  const fadeUp = (delay = 0) =>
+    shouldReduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 12 },
+          animate: { opacity: 1, y: 0 },
+          transition: {
+            duration: 0.42,
+            delay,
+            ease: [0.22, 1, 0.36, 1],
+          },
+        };
 
   return (
-    <div style={styles.wrapper}>
-      <section style={styles.section}>
+    <MotionConfig reducedMotion="user">
+      <main className="about-page">
+        <div className="about-ambient-bg" aria-hidden="true" />
+        <div className="about-pattern" aria-hidden="true" />
 
-        {/* ================= ABOUT ME ================= */}
-        <h2 style={styles.title}>About Me</h2>
-
-        <div style={styles.card}>
-          <p style={styles.text}>
-            Hi, I'm{" "}
-            <span style={styles.highlight}>Prabhav Deshpande</span>,
-            a passionate technology enthusiast and Computer Applications
-            graduate currently pursuing{" "}
-            <span style={styles.highlight}>
-              Master of Computer Applications (MCA)
-            </span>{" "}
-            at{" "}
-            <span style={styles.highlight}>
-              Chanakya University, Bengaluru
-            </span>.
-          </p>
-
-          <p style={styles.text}>
-            I have a strong interest in{" "}
-            <span style={styles.highlight}>Artificial Intelligence</span>,{" "}
-            <span style={styles.highlight}>Machine Learning</span>,{" "}
-            <span style={styles.highlight}>Data Analytics</span>, and{" "}
-            <span style={styles.highlight}>Cloud Computing</span>.
-            I enjoy transforming ideas into practical solutions,
-            building intelligent applications, and exploring emerging
-            technologies.
-          </p>
-
-          <p style={styles.text}>
-            Skilled in
-            <span style={styles.accent}>
-              {" "}Python, Java, C/C++, JavaScript, React, HTML/CSS
-            </span>
-            , along with technologies and tools like
-            <span style={styles.accent}>
-              {" "}FastAPI, SQL, MongoDB, Git/GitHub, AWS, Power BI,
-              Tableau, and Linux
-            </span>.
-          </p>
-
-          <p style={styles.text}>
-            I successfully completed my{" "}
-            <span style={styles.highlight}>
-              Bachelor of Computer Applications (Honours)
-            </span>{" "}
-            with a CGPA of{" "}
-            <span style={styles.accent}>8.14 / 10</span>.
-            Currently pursuing my MCA, I am focused on strengthening
-            my technical expertise, developing industry-oriented
-            projects, and contributing to real-world technology solutions.
-          </p>
-        </div>
-
-        {/* ================= EDUCATION ================= */}
-        <div style={styles.sectionSpacing}>
-          <h2 style={styles.title}>Education</h2>
-
-          {/* MCA */}
-          <div style={styles.eduCard}>
-            <h3 style={styles.eduTitle}>
-              <span>🎓</span>
-              Master of Computer Applications (MCA)
-            </h3>
-
-            <p style={styles.school}>
-              Chanakya University — Bengaluru
+        <div className="about-viewport-grid">
+          {/* ==================== ROW 1: CENTERED HEADING ==================== */}
+          <Motion.header className="about-header" {...fadeUp(0.02)}>
+            <p className="about-eyebrow">
+              <span className="about-eyebrow-line" aria-hidden="true" />
+              GET TO KNOW ME
+              <span className="about-eyebrow-line" aria-hidden="true" />
             </p>
+            <h1 className="about-title">
+              Behind the <span className="about-title-accent">Code.</span>
+            </h1>
+            <p className="about-subtitle">
+              Developer. Learner. Creative Explorer.
+            </p>
+          </Motion.header>
 
-            <span style={styles.status}>
-              Currently Pursuing
-            </span>
+          {/* ==================== ROW 2: TWO-COLUMN MAIN ==================== */}
+          <div className="about-main-grid">
+            {/* LEFT: PERSONAL INTRODUCTION & IDENTITY */}
+            <Motion.section
+              className="about-glass-card"
+              aria-label="Personal introduction"
+              {...fadeUp(0.08)}
+            >
+              <div className="about-identity-row">
+                <div className="about-monogram" aria-hidden="true">
+                  PD
+                </div>
+                <div>
+                  <h2 className="about-name">Prabhav Deshpande</h2>
+                  <p className="about-role">
+                    MCA Student | Developer | AI Enthusiast
+                  </p>
+                </div>
+              </div>
+
+              <h3 className="about-section-label">
+                <FiUser aria-hidden="true" />
+                <span>My Story</span>
+              </h3>
+
+              <div className="about-story-body">
+                {STORY_PARAGRAPHS.map((paragraph, idx) => (
+                  <p key={idx} className="about-story-p">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+
+              <div className="about-tags-row" aria-label="Core interests">
+                {INTEREST_TAGS.map((tag) => (
+                  <span key={tag} className="about-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </Motion.section>
+
+            {/* RIGHT: MY JOURNEY TIMELINE */}
+            <Motion.section
+              className="about-glass-card"
+              aria-label="Academic and professional journey"
+              {...fadeUp(0.14)}
+            >
+              <h2 className="about-section-label">
+                <FiMap aria-hidden="true" />
+                <span>My Journey</span>
+              </h2>
+
+              <div className="about-timeline">
+                {JOURNEY_ITEMS.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <Motion.div
+                      key={item.id}
+                      className="about-tl-item"
+                      initial={shouldReduceMotion ? false : { opacity: 0, x: 10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{
+                        duration: 0.35,
+                        delay: 0.18 + idx * 0.08,
+                        ease: [0.22, 1, 0.36, 1],
+                      }}
+                    >
+                      <Motion.span
+                        className="about-tl-dot"
+                        aria-hidden="true"
+                        initial={shouldReduceMotion ? false : { scale: 0 }}
+                        animate={{ scale: 1 }}
+                        transition={{ duration: 0.3, delay: 0.24 + idx * 0.08 }}
+                      />
+
+                      <div className="about-tl-top">
+                        <div className="about-tl-title-wrap">
+                          <Icon className="about-tl-icon" aria-hidden="true" />
+                          <h3 className="about-tl-title">{item.title}</h3>
+                        </div>
+                        <span className="about-tl-status">{item.status}</span>
+                      </div>
+
+                      <p className="about-tl-meta">
+                        {item.org} · {item.period}
+                      </p>
+
+                      {item.highlight && (
+                        <span className="about-tl-cgpa">{item.highlight}</span>
+                      )}
+
+                      {item.detail && (
+                        <p className="about-tl-detail">{item.detail}</p>
+                      )}
+                    </Motion.div>
+                  );
+                })}
+              </div>
+            </Motion.section>
           </div>
 
-          {/* BCA HONOURS */}
-          <div style={styles.eduCard}>
-            <h3 style={styles.eduTitle}>
-              <span>🎓</span>
-              Bachelor of Computer Applications (Honours)
-            </h3>
+          {/* ==================== ROW 3: BEYOND THE CODE ==================== */}
+          <section
+            className="about-beyond-section"
+            aria-label="Beyond the Code"
+          >
+            <h2 className="about-section-label">Beyond the Code</h2>
 
-            <p style={styles.school}>
-              Chanakya University — Bengaluru
-            </p>
+            <div className="about-beyond-grid">
+              {BEYOND_CODE_CARDS.map((card, idx) => {
+                const Icon = card.icon;
+                const inner = (
+                  <>
+                    <span className="about-interest-icon" aria-hidden="true">
+                      <Icon />
+                    </span>
+                    <div className="about-interest-text">
+                      <div className="about-interest-title-row">
+                        <h3 className="about-interest-title">{card.title}</h3>
+                        {card.to && (
+                          <FiArrowRight
+                            className="about-interest-arrow"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                      <p className="about-interest-desc">{card.description}</p>
+                    </div>
+                  </>
+                );
 
-            <p style={styles.text}>
-              CGPA: <strong>8.14 / 10</strong>
-            </p>
+                return (
+                  <Motion.div
+                    key={card.id}
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      duration: 0.34,
+                      delay: 0.22 + idx * 0.05,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {card.to ? (
+                      <Link
+                        to={card.to}
+                        className="about-interest-card"
+                        aria-label={`${card.title} — ${card.linkLabel}`}
+                      >
+                        {inner}
+                      </Link>
+                    ) : (
+                      <div className="about-interest-card">{inner}</div>
+                    )}
+                  </Motion.div>
+                );
+              })}
+            </div>
+          </section>
 
-            <span style={styles.status}>
-              Successfully Completed | 2026
-            </span>
-          </div>
+          {/* ==================== ROW 4: MY VISION + CTAs ==================== */}
+          <Motion.section
+            className="about-vision-bar"
+            aria-label="My Vision"
+            {...fadeUp(0.3)}
+          >
+            <div className="about-vision-left">
+              <span className="about-vision-icon" aria-hidden="true">
+                <FiCompass />
+              </span>
+              <div>
+                <h2 className="about-vision-heading">My Vision</h2>
+                <p className="about-vision-text">{VISION_TEXT}</p>
+              </div>
+            </div>
+
+            <div className="about-cta-group">
+              <Link to="/projects" className="about-btn about-btn-primary">
+                <span>Explore My Work</span>
+                <FiArrowRight aria-hidden="true" />
+              </Link>
+              <Link to="/contact" className="about-btn about-btn-secondary">
+                <FiMail aria-hidden="true" />
+                <span>Let&apos;s Connect</span>
+              </Link>
+            </div>
+          </Motion.section>
+
+          {/* ==================== ROW 5: COMPACT FOOTER ==================== */}
+          <footer className="about-footer">
+            <span>Prabhav Deshpande — Personal Profile</span>
+            <span>© {new Date().getFullYear()} Prabhav Deshpande</span>
+          </footer>
         </div>
-
-        {/* ================= EXPERIENCE ================= */}
-        <div style={styles.sectionSpacing}>
-          <h2 style={styles.title}>Experience</h2>
-
-          <div style={styles.eduCard}>
-            <h3 style={styles.eduTitle}>
-              <span>💼</span>
-              App Admin Intern
-            </h3>
-
-            <p style={styles.school}>
-              Daivbharathi | Dec 2025 – Present
-            </p>
-
-            <p style={styles.text}>
-              Managing app content, backend configurations, and
-              coordinating with the development team to ensure
-              smooth platform operations.
-            </p>
-          </div>
-        </div>
-
-        {/* ================= FOOTER ================= */}
-        <div style={styles.footer}>
-          © 2026 Prabhav Deshpande — Built with React
-        </div>
-
-      </section>
-    </div>
+      </main>
+    </MotionConfig>
   );
 }
 
