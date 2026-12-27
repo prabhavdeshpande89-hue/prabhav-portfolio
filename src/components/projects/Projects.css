@@ -9,7 +9,7 @@
    ===================================================================== */
 
 .projects-page {
-  --proj-nav-h: 64px;
+  --proj-nav-h: 76px;
   position: relative;
   width: 100%;
   min-height: 100vh;

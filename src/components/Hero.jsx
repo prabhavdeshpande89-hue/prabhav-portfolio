@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion as Motion, MotionConfig, useReducedMotion } from "framer-motion";
-import { FiArrowRight, FiDownload } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
 import Ambient3DBackground from "./home/Ambient3DBackground";
 import Profile3DCard from "./home/Profile3DCard";
 import TiltGlassCard from "./home/TiltGlassCard";
@@ -9,7 +9,6 @@ import "./home/Hero.css";
 
 function HeroContent() {
   const shouldReduceMotion = useReducedMotion();
-  const resumeHref = `${import.meta.env.BASE_URL}${HERO_CONTENT.resumeFileName}`;
 
   const fadeUp = (delay = 0) =>
     shouldReduceMotion
@@ -64,15 +63,6 @@ function HeroContent() {
                 <span>View Projects</span>
                 <FiArrowRight aria-hidden="true" />
               </Link>
-
-              <a
-                href={resumeHref}
-                download={HERO_CONTENT.resumeFileName}
-                className="home-btn home-btn-secondary"
-              >
-                <FiDownload aria-hidden="true" />
-                <span>Download Resume</span>
-              </a>
             </Motion.div>
           </div>
 
